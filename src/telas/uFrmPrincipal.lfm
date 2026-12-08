@@ -1,0 +1,728 @@
+object FrmPrincipal: TFrmPrincipal
+  Left = 80
+  Height = 800
+  Top = 60
+  Width = 1400
+  Caption = 'Mini ERP - Comercial Serrana'
+  ClientHeight = 800
+  ClientWidth = 1400
+  Color = $00f2f1ee
+  Constraints.MinHeight = 740
+  Constraints.MinWidth = 1200
+  OnResize = FormResize
+  OnShow = FormShow
+  Position = poScreenCenter
+  object pnlLado: TPanel
+    Left = 0
+    Height = 800
+    Top = 0
+    Width = 248
+    BevelOuter = bvNone
+    Caption = ''
+    Color = $003b3012
+    ParentColor = False
+    Align = alLeft
+    TabOrder = 0
+    object lblMarca: TLabel
+      Left = 26
+      Height = 26
+      Top = 22
+      Width = 220
+      AutoSize = False
+      Caption = 'Comercial Serrana'
+      Transparent = True
+      Font.Color = $00ffffff
+      Font.Height = -19
+      ParentFont = False
+      Font.Style = [fsBold]
+    end
+    object lblSistema: TLabel
+      Left = 26
+      Height = 20
+      Top = 50
+      Width = 200
+      AutoSize = False
+      Caption = 'Mini ERP 4.2'
+      Transparent = True
+      Font.Color = $00bbb08f
+      Font.Height = -13
+      ParentFont = False
+    end
+    object mnuInicio: TPanel
+      Left = 6
+      Height = 34
+      Top = 86
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     In'#237'cio'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuInicioClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 1
+    end
+    object grpCaixa: TLabel
+      Left = 26
+      Height = 20
+      Top = 130
+      Width = 180
+      AutoSize = False
+      Caption = 'Vendas'
+      Transparent = True
+      Font.Color = $00bbb08f
+      Font.Height = -12
+      ParentFont = False
+    end
+    object mnuCaixa: TPanel
+      Left = 6
+      Height = 34
+      Top = 150
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Frente de caixa'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuCaixaClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 2
+    end
+    object mnuPedido: TPanel
+      Left = 6
+      Height = 34
+      Top = 185
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Novo pedido'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuPedidoClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 3
+    end
+    object mnuPedidos: TPanel
+      Left = 6
+      Height = 34
+      Top = 220
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Pedidos'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuPedidosClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 4
+    end
+    object mnuDevolucoes: TPanel
+      Left = 6
+      Height = 34
+      Top = 255
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Devolu'#231#245'es'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuDevolucoesClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 5
+    end
+    object grpClientes: TLabel
+      Left = 26
+      Height = 20
+      Top = 298
+      Width = 180
+      AutoSize = False
+      Caption = 'Cadastros'
+      Transparent = True
+      Font.Color = $00bbb08f
+      Font.Height = -12
+      ParentFont = False
+    end
+    object mnuClientes: TPanel
+      Left = 6
+      Height = 34
+      Top = 318
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Clientes'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuClientesClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 6
+    end
+    object mnuProdutos: TPanel
+      Left = 6
+      Height = 34
+      Top = 353
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Produtos'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuProdutosClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 7
+    end
+    object mnuFornecedores: TPanel
+      Left = 6
+      Height = 34
+      Top = 388
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Fornecedores'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuFornecedoresClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 8
+    end
+    object mnuCadastros: TPanel
+      Left = 6
+      Height = 34
+      Top = 423
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Mais cadastros'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuCadastrosClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 9
+    end
+    object grpCompras: TLabel
+      Left = 26
+      Height = 20
+      Top = 466
+      Width = 180
+      AutoSize = False
+      Caption = 'Opera'#231#227'o'
+      Transparent = True
+      Font.Color = $00bbb08f
+      Font.Height = -12
+      ParentFont = False
+    end
+    object mnuCompras: TPanel
+      Left = 6
+      Height = 34
+      Top = 486
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Compras'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuComprasClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 10
+    end
+    object mnuEstoque: TPanel
+      Left = 6
+      Height = 34
+      Top = 521
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Estoque'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuEstoqueClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 11
+    end
+    object mnuFinanceiro: TPanel
+      Left = 6
+      Height = 34
+      Top = 556
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Financeiro'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuFinanceiroClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 12
+    end
+    object mnuRelatorios: TPanel
+      Left = 6
+      Height = 34
+      Top = 591
+      Width = 242
+      BevelOuter = bvNone
+      Caption = '     Relat'#243'rios'
+      Color = $003b3012
+      ParentColor = False
+      Alignment = taLeftJustify
+      Cursor = crHandPoint
+      OnClick = mnuRelatoriosClick
+      Font.Color = $00f0eee8
+      Font.Height = -15
+      ParentFont = False
+      TabOrder = 13
+    end
+    object shpAtivo: TShape
+      Left = 0
+      Height = 34
+      Top = 86
+      Width = 6
+      Brush.Color = $001ca6ea
+      Pen.Style = psClear
+    end
+    object lblUsuario: TLabel
+      Left = 26
+      Height = 20
+      Top = 700
+      Width = 200
+      AutoSize = False
+      Caption = ''
+      Transparent = True
+      Font.Color = $00bbb08f
+      Font.Height = -13
+      ParentFont = False
+      Anchors = [akLeft, akBottom]
+    end
+  end
+  object pnlArea: TPanel
+    Left = 248
+    Height = 800
+    Top = 0
+    Width = 1152
+    BevelOuter = bvNone
+    Caption = ''
+    Color = $00f2f1ee
+    ParentColor = False
+    Align = alClient
+    TabOrder = 14
+    object pnlCabecalho: TPanel
+      Left = 0
+      Height = 78
+      Top = 0
+      Width = 1152
+      BevelOuter = bvNone
+      Caption = ''
+      Color = $00ffffff
+      ParentColor = False
+      Align = alTop
+      TabOrder = 15
+      object lblPagina: TLabel
+        Left = 24
+        Height = 30
+        Top = 14
+        Width = 400
+        AutoSize = False
+        Caption = 'In'#237'cio'
+        Transparent = True
+        Font.Color = $002c261b
+        Font.Height = -22
+        ParentFont = False
+        Font.Style = [fsBold]
+      end
+      object lblData: TLabel
+        Left = 24
+        Height = 20
+        Top = 48
+        Width = 500
+        AutoSize = False
+        Caption = ''
+        Transparent = True
+        Font.Color = $007d7566
+        Font.Height = -13
+        ParentFont = False
+      end
+      object btnNovoPedido: TPanel
+        Left = 960
+        Height = 36
+        Top = 21
+        Width = 168
+        BevelOuter = bvNone
+        Caption = 'Novo pedido'
+        Color = $001ca6ea
+        ParentColor = False
+        Cursor = crHandPoint
+        OnClick = mnuPedidoClick
+        Font.Color = $002c261b
+        Font.Height = -14
+        ParentFont = False
+        Font.Style = [fsBold]
+        TabOrder = 16
+      end
+    end
+    object pnlPainel: TPanel
+      Left = 0
+      Height = 722
+      Top = 78
+      Width = 1152
+      BevelOuter = bvNone
+      Caption = ''
+      Color = $00f2f1ee
+      ParentColor = False
+      Align = alClient
+      TabOrder = 17
+      object crdVendas: TPanel
+        Left = 0
+        Height = 116
+        Top = 24
+        Width = 260
+        BevelOuter = bvNone
+        Caption = ''
+        Color = $00ffffff
+        ParentColor = False
+        TabOrder = 18
+        object crdVendasTitulo: TLabel
+          Left = 20
+          Height = 20
+          Top = 18
+          Width = 230
+          AutoSize = False
+          Caption = 'Vendas no m'#234's'
+          Transparent = True
+          Font.Color = $007d7566
+          Font.Height = -13
+          ParentFont = False
+        end
+        object crdVendasValor: TLabel
+          Left = 20
+          Height = 40
+          Top = 44
+          Width = 236
+          AutoSize = False
+          Caption = ''
+          Transparent = True
+          Font.Color = $002c261b
+          Font.Height = -30
+          ParentFont = False
+          Font.Style = [fsBold]
+        end
+        object crdVendasNota: TLabel
+          Left = 20
+          Height = 20
+          Top = 88
+          Width = 236
+          AutoSize = False
+          Caption = ''
+          Transparent = True
+          Font.Color = $007d7566
+          Font.Height = -12
+          ParentFont = False
+        end
+      end
+      object crdReceber: TPanel
+        Left = 0
+        Height = 116
+        Top = 24
+        Width = 260
+        BevelOuter = bvNone
+        Caption = ''
+        Color = $00ffffff
+        ParentColor = False
+        TabOrder = 19
+        object crdReceberTitulo: TLabel
+          Left = 20
+          Height = 20
+          Top = 18
+          Width = 230
+          AutoSize = False
+          Caption = 'A receber'
+          Transparent = True
+          Font.Color = $007d7566
+          Font.Height = -13
+          ParentFont = False
+        end
+        object crdReceberValor: TLabel
+          Left = 20
+          Height = 40
+          Top = 44
+          Width = 236
+          AutoSize = False
+          Caption = ''
+          Transparent = True
+          Font.Color = $002c261b
+          Font.Height = -30
+          ParentFont = False
+          Font.Style = [fsBold]
+        end
+        object crdReceberNota: TLabel
+          Left = 20
+          Height = 20
+          Top = 88
+          Width = 236
+          AutoSize = False
+          Caption = ''
+          Transparent = True
+          Font.Color = $007d7566
+          Font.Height = -12
+          ParentFont = False
+        end
+      end
+      object crdPagar: TPanel
+        Left = 0
+        Height = 116
+        Top = 24
+        Width = 260
+        BevelOuter = bvNone
+        Caption = ''
+        Color = $00ffffff
+        ParentColor = False
+        TabOrder = 20
+        object crdPagarTitulo: TLabel
+          Left = 20
+          Height = 20
+          Top = 18
+          Width = 230
+          AutoSize = False
+          Caption = 'A pagar'
+          Transparent = True
+          Font.Color = $007d7566
+          Font.Height = -13
+          ParentFont = False
+        end
+        object crdPagarValor: TLabel
+          Left = 20
+          Height = 40
+          Top = 44
+          Width = 236
+          AutoSize = False
+          Caption = ''
+          Transparent = True
+          Font.Color = $002c261b
+          Font.Height = -30
+          ParentFont = False
+          Font.Style = [fsBold]
+        end
+        object crdPagarNota: TLabel
+          Left = 20
+          Height = 20
+          Top = 88
+          Width = 236
+          AutoSize = False
+          Caption = ''
+          Transparent = True
+          Font.Color = $007d7566
+          Font.Height = -12
+          ParentFont = False
+        end
+      end
+      object crdEstoque: TPanel
+        Left = 0
+        Height = 116
+        Top = 24
+        Width = 260
+        BevelOuter = bvNone
+        Caption = ''
+        Color = $00ffffff
+        ParentColor = False
+        TabOrder = 21
+        object crdEstoqueTitulo: TLabel
+          Left = 20
+          Height = 20
+          Top = 18
+          Width = 230
+          AutoSize = False
+          Caption = 'Abaixo do m'#237'nimo'
+          Transparent = True
+          Font.Color = $007d7566
+          Font.Height = -13
+          ParentFont = False
+        end
+        object crdEstoqueValor: TLabel
+          Left = 20
+          Height = 40
+          Top = 44
+          Width = 236
+          AutoSize = False
+          Caption = ''
+          Transparent = True
+          Font.Color = $002c261b
+          Font.Height = -30
+          ParentFont = False
+          Font.Style = [fsBold]
+        end
+        object crdEstoqueNota: TLabel
+          Left = 20
+          Height = 20
+          Top = 88
+          Width = 236
+          AutoSize = False
+          Caption = ''
+          Transparent = True
+          Font.Color = $007d7566
+          Font.Height = -12
+          ParentFont = False
+        end
+      end
+      object pnlGrafico: TPanel
+        Left = 24
+        Height = 300
+        Top = 160
+        Width = 640
+        BevelOuter = bvNone
+        Caption = ''
+        Color = $00ffffff
+        ParentColor = False
+        TabOrder = 22
+        object lblGrafico: TLabel
+          Left = 20
+          Height = 20
+          Top = 16
+          Width = 400
+          AutoSize = False
+          Caption = 'Valor dos '#250'ltimos pedidos'
+          Transparent = True
+          Font.Color = $002c261b
+          Font.Height = -15
+          ParentFont = False
+          Font.Style = [fsBold]
+        end
+        object pbGrafico: TPaintBox
+          Left = 20
+          Height = 230
+          Top = 52
+          Width = 600
+          OnPaint = pbGraficoPaint
+          Anchors = [akTop, akLeft, akRight, akBottom]
+        end
+      end
+      object pnlRepor: TPanel
+        Left = 680
+        Height = 300
+        Top = 160
+        Width = 400
+        BevelOuter = bvNone
+        Caption = ''
+        Color = $00ffffff
+        ParentColor = False
+        TabOrder = 23
+        object lblRepor: TLabel
+          Left = 20
+          Height = 20
+          Top = 16
+          Width = 300
+          AutoSize = False
+          Caption = 'Repor no estoque'
+          Transparent = True
+          Font.Color = $002c261b
+          Font.Height = -15
+          ParentFont = False
+          Font.Style = [fsBold]
+        end
+        object grdRepor: TStringGrid
+          Left = 20
+          Height = 230
+          Top = 52
+          Width = 360
+          Font.Color = $002c261b
+          Font.Height = -13
+          ParentFont = False
+          AlternateColor = $00f9f8f6
+          BorderStyle = bsNone
+          Color = $00ffffff
+          ColCount = 1
+          DefaultRowHeight = 32
+          FixedCols = 0
+          FixedColor = $00eae7e1
+          FixedRows = 0
+          Flat = True
+          FocusRectVisible = False
+          GridLineColor = $00e3e0d9
+          Options = [goFixedHorzLine, goHorzLine, goSmoothScroll]
+          RowCount = 1
+          ScrollBars = ssAutoVertical
+          TabOrder = 24
+        end
+      end
+      object pnlUltimos: TPanel
+        Left = 24
+        Height = 300
+        Top = 476
+        Width = 1056
+        BevelOuter = bvNone
+        Caption = ''
+        Color = $00ffffff
+        ParentColor = False
+        TabOrder = 25
+        object lblUltimos: TLabel
+          Left = 20
+          Height = 20
+          Top = 16
+          Width = 300
+          AutoSize = False
+          Caption = #218'ltimos pedidos'
+          Transparent = True
+          Font.Color = $002c261b
+          Font.Height = -15
+          ParentFont = False
+          Font.Style = [fsBold]
+        end
+        object grdUltimos: TStringGrid
+          Left = 20
+          Height = 230
+          Top = 52
+          Width = 1016
+          Font.Color = $002c261b
+          Font.Height = -13
+          ParentFont = False
+          AlternateColor = $00f9f8f6
+          BorderStyle = bsNone
+          Color = $00ffffff
+          ColCount = 1
+          DefaultRowHeight = 32
+          FixedCols = 0
+          FixedColor = $00eae7e1
+          FixedRows = 0
+          Flat = True
+          FocusRectVisible = False
+          GridLineColor = $00e3e0d9
+          Options = [goFixedHorzLine, goHorzLine, goSmoothScroll]
+          RowCount = 1
+          ScrollBars = ssAutoVertical
+          TabOrder = 26
+        end
+      end
+    end
+  end
+end

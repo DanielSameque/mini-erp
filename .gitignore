@@ -1,0 +1,8 @@
+lib/
+erp
+erp.app/
+build.log
+dados/
+*.res
+*.lps
+backup/

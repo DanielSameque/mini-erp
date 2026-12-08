@@ -1,0 +1,319 @@
+object FrmFrenteCaixa: TFrmFrenteCaixa
+  Left = 80
+  Height = 660
+  Top = 60
+  Width = 1040
+  Caption = 'Frente de caixa'
+  ClientHeight = 660
+  ClientWidth = 1040
+  BorderStyle = bsDialog
+  Color = $00f2f1ee
+  KeyPreview = True
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  Position = poScreenCenter
+  object pnlTopo: TPanel
+    Left = 0
+    Height = 78
+    Top = 0
+    Width = 1040
+    BevelOuter = bvNone
+    Caption = ''
+    Color = $00ffffff
+    ParentColor = False
+    TabOrder = 0
+    object lblTitulo: TLabel
+      Left = 28
+      Height = 30
+      Top = 14
+      Width = 984
+      AutoSize = False
+      Caption = 'Frente de caixa'
+      Transparent = True
+      Font.Color = $002c261b
+      Font.Height = -22
+      ParentFont = False
+      Font.Style = [fsBold]
+    end
+    object lblResumo: TLabel
+      Left = 28
+      Height = 20
+      Top = 48
+      Width = 984
+      AutoSize = False
+      Caption = 'Venda de balc'#227'o para consumidor final'
+      Transparent = True
+      Font.Color = $007d7566
+      Font.Height = -13
+      ParentFont = False
+    end
+  end
+  object l1: TLabel
+    Left = 28
+    Height = 20
+    Top = 92
+    Width = 160
+    AutoSize = False
+    Caption = 'Produto'
+    Transparent = True
+    Font.Color = $007d7566
+    Font.Height = -13
+    ParentFont = False
+  end
+  object cboProduto: TComboBox
+    Left = 28
+    Height = 30
+    Top = 114
+    Width = 440
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    AutoSize = False
+    Style = csDropDownList
+    ItemHeight = 24
+    TabOrder = 1
+  end
+  object l2: TLabel
+    Left = 484
+    Height = 20
+    Top = 92
+    Width = 90
+    AutoSize = False
+    Caption = 'Quantidade'
+    Transparent = True
+    Font.Color = $007d7566
+    Font.Height = -13
+    ParentFont = False
+  end
+  object edtQtd: TEdit
+    Left = 484
+    Height = 30
+    Top = 114
+    Width = 100
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    AutoSize = False
+    Color = $00ffffff
+    TabOrder = 2
+  end
+  object btnAdd: TPanel
+    Left = 596
+    Height = 36
+    Top = 111
+    Width = 112
+    BevelOuter = bvNone
+    Caption = 'Adicionar'
+    Color = $00eae7e1
+    ParentColor = False
+    Cursor = crHandPoint
+    OnClick = btnAddClick
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    Font.Style = [fsBold]
+    TabOrder = 3
+  end
+  object grd: TStringGrid
+    Left = 28
+    Height = 408
+    Top = 164
+    Width = 680
+    Font.Color = $002c261b
+    Font.Height = -13
+    ParentFont = False
+    AlternateColor = $00f9f8f6
+    BorderStyle = bsNone
+    Color = $00ffffff
+    ColCount = 1
+    DefaultRowHeight = 32
+    FixedCols = 0
+    FixedColor = $00eae7e1
+    FixedRows = 0
+    Flat = True
+    FocusRectVisible = False
+    GridLineColor = $00e3e0d9
+    Options = [goFixedHorzLine, goHorzLine, goRowSelect, goSmoothScroll, goThumbTracking]
+    RowCount = 1
+    ScrollBars = ssAutoVertical
+    TabOrder = 4
+  end
+  object pnlCaixa: TPanel
+    Left = 724
+    Height = 150
+    Top = 92
+    Width = 288
+    BevelOuter = bvNone
+    Caption = ''
+    Color = $003b3012
+    ParentColor = False
+    TabOrder = 5
+    object lblTotalRot: TLabel
+      Left = 20
+      Height = 20
+      Top = 16
+      Width = 250
+      AutoSize = False
+      Caption = 'Total da venda'
+      Transparent = True
+      Font.Color = $00bbb08f
+      Font.Height = -15
+      ParentFont = False
+    end
+    object lblTotal: TLabel
+      Left = 20
+      Height = 46
+      Top = 42
+      Width = 256
+      AutoSize = False
+      Caption = 'R$ 0,00'
+      Transparent = True
+      Font.Color = $00ffffff
+      Font.Height = -34
+      ParentFont = False
+      Font.Style = [fsBold]
+    end
+    object lblDesc: TLabel
+      Left = 20
+      Height = 20
+      Top = 108
+      Width = 256
+      AutoSize = False
+      Caption = ''
+      Transparent = True
+      Font.Color = $00bbb08f
+      Font.Height = -14
+      ParentFont = False
+    end
+  end
+  object lblForma: TLabel
+    Left = 724
+    Height = 20
+    Top = 262
+    Width = 250
+    AutoSize = False
+    Caption = 'Forma de pagamento'
+    Transparent = True
+    Font.Color = $007d7566
+    Font.Height = -13
+    ParentFont = False
+  end
+  object cboForma: TComboBox
+    Left = 724
+    Height = 30
+    Top = 284
+    Width = 288
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    AutoSize = False
+    Style = csDropDownList
+    ItemHeight = 24
+    OnChange = cboFormaChange
+    TabOrder = 6
+  end
+  object lblVend: TLabel
+    Left = 724
+    Height = 20
+    Top = 332
+    Width = 250
+    AutoSize = False
+    Caption = 'Vendedor'
+    Transparent = True
+    Font.Color = $007d7566
+    Font.Height = -13
+    ParentFont = False
+  end
+  object cboVendedor: TComboBox
+    Left = 724
+    Height = 30
+    Top = 354
+    Width = 288
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    AutoSize = False
+    Style = csDropDownList
+    ItemHeight = 24
+    TabOrder = 7
+  end
+  object pnlRodape: TPanel
+    Left = 0
+    Height = 68
+    Top = 592
+    Width = 1040
+    BevelOuter = bvNone
+    Caption = ''
+    Color = $00ffffff
+    ParentColor = False
+    TabOrder = 8
+    object btnFinalizar: TPanel
+      Left = 28
+      Height = 36
+      Top = 16
+      Width = 170
+      BevelOuter = bvNone
+      Caption = 'Finalizar venda'
+      Color = $001ca6ea
+      ParentColor = False
+      Cursor = crHandPoint
+      OnClick = btnFinalizarClick
+      Font.Color = $002c261b
+      Font.Height = -14
+      ParentFont = False
+      Font.Style = [fsBold]
+      TabOrder = 9
+    end
+    object btnRemover: TPanel
+      Left = 210
+      Height = 36
+      Top = 16
+      Width = 140
+      BevelOuter = bvNone
+      Caption = 'Remover item'
+      Color = $00eae7e1
+      ParentColor = False
+      Cursor = crHandPoint
+      OnClick = btnRemoverClick
+      Font.Color = $002c261b
+      Font.Height = -14
+      ParentFont = False
+      Font.Style = [fsBold]
+      TabOrder = 10
+    end
+    object btnLimpar: TPanel
+      Left = 362
+      Height = 36
+      Top = 16
+      Width = 150
+      BevelOuter = bvNone
+      Caption = 'Cancelar venda'
+      Color = $00eae7e1
+      ParentColor = False
+      Cursor = crHandPoint
+      OnClick = btnLimparClick
+      Font.Color = $002f40b3
+      Font.Height = -14
+      ParentFont = False
+      Font.Style = [fsBold]
+      TabOrder = 11
+    end
+    object btnVoltar: TPanel
+      Left = 912
+      Height = 36
+      Top = 16
+      Width = 100
+      BevelOuter = bvNone
+      Caption = 'Fechar'
+      Color = $00eae7e1
+      ParentColor = False
+      Cursor = crHandPoint
+      OnClick = btnVoltarClick
+      Font.Color = $002c261b
+      Font.Height = -14
+      ParentFont = False
+      Font.Style = [fsBold]
+      TabOrder = 12
+    end
+  end
+end
