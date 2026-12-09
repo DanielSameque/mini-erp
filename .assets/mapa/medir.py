@@ -16,6 +16,10 @@ def ler(p):
 arquivos = sorted(glob.glob(os.path.join(raiz, "src", "**", "*.pas"), recursive=True))
 fontes = {os.path.splitext(os.path.basename(p))[0]: (p, ler(p)) for p in arquivos}
 
+# texto colado dentro do SQL. IntToStr, NumeroSQL, DataSQL e QuotedStr não injetam nada: não contam.
+SEGURAS = r"(?!(?:IntToStr|NumeroSQL|DataSQL|QuotedStr)\b)"
+SQL_MONTADO = r"(?:(?:where|values|set|like|=)[^\n]*''%?|(?:\bwhere\b[^\n]*|,\s*)\w+=)'\s*\+\s*" + SEGURAS + r"[A-Za-z]\w*"
+
 def janelas(t):
     ls = [l.strip() for l in t.splitlines() if len(l.strip()) > 3 and not l.strip().startswith("//")]
     return [hashlib.md5("\n".join(ls[i:i + 8]).encode()).hexdigest() for i in range(len(ls) - 7)]
@@ -38,7 +42,7 @@ for nome, (p, t) in fontes.items():
         if qtd:
             probs.append({"pontos": min(qtd * peso, teto), "texto": texto % qtd})
     achado(len(re.findall(r"except\s*(?://[^\n]*\n\s*)*end", t, re.I)), 28, 56, "%d bloco(s) except vazio: o erro é engolido")
-    achado(len(re.findall(r"(?:where|values|set|like)[^\n]*''[^\n]*\+\s*[A-Za-z]|=\s*'\s*\+\s*[A-Za-z]\w*(?!\()", t, re.I)), 12, 48, "%d trecho(s) de SQL montado por concatenação")
+    achado(len(re.findall(SQL_MONTADO, t, re.I)), 12, 48, "%d trecho(s) de SQL montado por concatenação")
     usa = set()
     for bloco in re.findall(r"\buses\b(.*?);", t, re.S):
         usa |= {u.strip() for u in bloco.replace("\n", " ").split(",")}
@@ -66,7 +70,7 @@ for nome, (p, t) in fontes.items():
             continue
         n = m.count("\n") + 1
         r = 28 * len(re.findall(r"except\s*(?://[^\n]*\n\s*)*end", m, re.I))
-        r += 12 * len(re.findall(r"(?:where|values|set|like)[^\n]*''[^\n]*\+\s*[A-Za-z]|=\s*'\s*\+\s*[A-Za-z]\w*(?!\()", m, re.I))
+        r += 12 * len(re.findall(SQL_MONTADO, m, re.I))
         if n > 28:
             r += min((n - 28) // 2 + 14, 35)
         rotinas.append({"nome": cab.group(1).split(".")[-1], "linhas": n, "ruim": r})
