@@ -7,8 +7,8 @@ cadastros, compras, estoque, financeiro e relatórios.
 > treinamento sobre modernização de sistemas legados com IA. Não use em produção.
 > Empresas, pessoas, documentos e senhas são fictícios.
 
-A pasta `.assets/` guarda arquivos prontos usados durante o treinamento (mapa 3D do código e
-motor de testes). O mapa precisa só de Python 3 e de um navegador, em qualquer sistema.
+A pasta `.assets/` guarda arquivos prontos usados durante o treinamento (mapa 3D do código,
+motor de testes e PR automático das lições). O mapa precisa só de Python 3 e de um navegador, em qualquer sistema.
 
 ## Como rodar (macOS com Apple Silicon)
 
