@@ -50,6 +50,8 @@ end;
 
 procedure ExcluirVendedor(Id: Integer);
 begin
+  if Id <= 0 then
+    Exit;
   Executar('delete from vendedores where id=' + IntToStr(Id));
   Registrar('exclusao em vendedores');
 end;

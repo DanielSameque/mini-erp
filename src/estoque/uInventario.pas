@@ -12,14 +12,20 @@ procedure AjustarInventario(ProdutoId: Integer; Contado: Double);
 implementation
 
 uses
-  uGlobais, uConexao, uFormatacao;
+  uConexao, uFormatacao, uLog;
 
 procedure AjustarInventario(ProdutoId: Integer; Contado: Double);
+var Anterior: string;
 begin
   try
-    gAux := Valor('select estoque from produtos where id=' + IntToStr(ProdutoId));
+    Anterior := Valor('select estoque from produtos where id=' + IntToStr(ProdutoId));
     Executar('update produtos set estoque=' + NumeroSQL(Contado) + ' where id=' + IntToStr(ProdutoId));
   except
+    on E: Exception do
+    begin
+      Registrar('AjustarInventario produto ' + IntToStr(ProdutoId) + ' falhou: ' + E.Message);
+      raise;
+    end;
   end;
 end;
 

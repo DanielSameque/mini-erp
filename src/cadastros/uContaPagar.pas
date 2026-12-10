@@ -30,6 +30,8 @@ begin
   Result := False;
   if Afornecedor = '' then
     Exit;
+  if StrToFloatDef(Avalor, 0) <= 0 then
+    Exit;
   if Id = 0 then
     sql := 'insert into pagar(fornecedor,vencimento,valor,pago) values(' +
       QuotedStr(Afornecedor) + ',' +

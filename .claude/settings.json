@@ -1,0 +1,97 @@
+{
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "allow": [
+      "Edit(./aprendizado/**)",
+      "Write(./aprendizado/**)"
+    ],
+    "deny": [
+      "Read(./dados/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/lembrar.py\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/diario.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/diario.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/cobrar.py\""
+          },
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/publicar.py\""
+          },
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/testar.py\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/publicar.py\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/guarda.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "P=python3; $P -c \"\" </dev/null 2>/dev/null || P=python; $P \"$CLAUDE_PROJECT_DIR/.claude/hooks/encoding.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "PYTHONUTF8": "1"
+  }
+}

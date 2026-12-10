@@ -1,0 +1,65 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1b262c;
+  background: #eef1f2;
+  --destaque: #12303b;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.pagina { max-width: 560px; margin: 48px auto; padding: 0 20px; }
+
+.sobretitulo { margin: 0; color: #66757d; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+h1 { margin: 4px 0 8px; color: var(--destaque); font-size: 30px; }
+.explica { margin: 0 0 24px; color: #4a5a62; line-height: 1.5; }
+
+.cartao {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(18, 48, 59, .12);
+}
+
+form.cartao { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: grid; gap: 6px; font-size: 13px; color: #66757d; }
+label:first-child { grid-column: 1 / -1; }
+
+input, select {
+  font: inherit;
+  font-size: 15px;
+  color: #1b262c;
+  padding: 9px 10px;
+  border: 1px solid #cfd6d9;
+  border-radius: 8px;
+  background: #fff;
+}
+input:focus, select:focus { outline: 2px solid #1ca6ea; outline-offset: 1px; border-color: transparent; }
+
+button {
+  grid-column: 1 / -1;
+  font: inherit;
+  font-weight: 600;
+  padding: 11px;
+  border: 0;
+  border-radius: 8px;
+  background: #1ca6ea;
+  color: #fff;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }
+
+.erro {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #a12626;
+}
+
+.resultado { margin-top: 16px; }
+.empresa { margin: 0 0 12px; color: #66757d; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; }
+dt { color: #4a5a62; }
+dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.total { font-weight: 700; font-size: 20px; color: var(--destaque); border-top: 1px solid #e2e7e9; padding-top: 10px; }

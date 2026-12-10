@@ -237,6 +237,32 @@ object FrmFrenteCaixa: TFrmFrenteCaixa
     ItemHeight = 24
     TabOrder = 7
   end
+  object lblCli: TLabel
+    Left = 724
+    Height = 20
+    Top = 402
+    Width = 250
+    AutoSize = False
+    Caption = 'Cliente'
+    Transparent = True
+    Font.Color = $007d7566
+    Font.Height = -13
+    ParentFont = False
+  end
+  object cboCliente: TComboBox
+    Left = 724
+    Height = 30
+    Top = 424
+    Width = 288
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    AutoSize = False
+    Style = csDropDownList
+    ItemHeight = 24
+    OnChange = cboFormaChange
+    TabOrder = 9
+  end
   object pnlRodape: TPanel
     Left = 0
     Height = 68

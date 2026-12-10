@@ -5,24 +5,16 @@ unit uFrmMarcaCad;
 interface
 
 uses
-  SysUtils, Classes, SQLDB, Forms, Controls, Dialogs, StdCtrls, ExtCtrls, Grids, Graphics, Types, LCLType;
+  uCadNomeBase;
 
 type
-  TFrmMarcaCad = class(TForm)
-    pnlTopo: TPanel;
-    lblTitulo: TLabel;
-    lblResumo: TLabel;
-    lbl_nome: TLabel;
-    edt_nome: TEdit;
-    pnlRodape: TPanel;
-    btnSalvar: TPanel;
-    btnVoltar: TPanel;
-    procedure FormShow(Sender: TObject);
-    procedure btnSalvarClick(Sender: TObject);
-    procedure btnVoltarClick(Sender: TObject);
-    procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
-  public
-    FId: Integer;
+  // componentes e eventos (ligados no .lfm) vem de TFrmCadNome
+  TFrmMarcaCad = class(TFrmCadNome)
+  protected
+    // REGRA: o cadastro le e grava a tabela marcas.
+    function Tabela: string; override;
+    // REGRA: grava pelo dominio (uMarca); False quando o nome nao foi preenchido.
+    function Salvar: Boolean; override;
   end;
 
 var
@@ -31,49 +23,18 @@ var
 implementation
 
 uses
-  uConexao, uCombos, uMarca;
+  uMarca;
 
 {$R *.lfm}
 
-procedure TFrmMarcaCad.FormShow(Sender: TObject);
-var q: TSQLQuery;
+function TFrmMarcaCad.Tabela: string;
 begin
-  edt_nome.Text := '';
-  if FId > 0 then
-  begin
-    q := Consultar('select * from marcas where id=' + IntToStr(FId));
-    try
-      if not q.EOF then
-      begin
-        edt_nome.Text := q.FieldByName('nome').AsString;
-      end;
-    finally
-      q.Free;
-    end;
-  end;
-  if edt_nome.CanFocus then
-    edt_nome.SetFocus;
+  Result := 'marcas';
 end;
 
-procedure TFrmMarcaCad.btnSalvarClick(Sender: TObject);
+function TFrmMarcaCad.Salvar: Boolean;
 begin
-  if not SalvarMarca(FId, edt_nome.Text) then
-  begin
-    ShowMessage('Preencha o primeiro campo.');
-    Exit;
-  end;
-  Close;
-end;
-
-procedure TFrmMarcaCad.btnVoltarClick(Sender: TObject);
-begin
-  Close;
-end;
-
-procedure TFrmMarcaCad.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
-begin
-  if Key = VK_ESCAPE then
-    Close;
+  Result := SalvarMarca(FId, edt_nome.Text);
 end;
 
 end.

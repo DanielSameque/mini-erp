@@ -65,22 +65,14 @@ type
     procedure FormResize(Sender: TObject);
     procedure pbGraficoPaint(Sender: TObject);
     procedure mnuInicioClick(Sender: TObject);
-    procedure mnuCaixaClick(Sender: TObject);
     procedure mnuPedidoClick(Sender: TObject);
-    procedure mnuPedidosClick(Sender: TObject);
-    procedure mnuDevolucoesClick(Sender: TObject);
-    procedure mnuClientesClick(Sender: TObject);
-    procedure mnuProdutosClick(Sender: TObject);
-    procedure mnuFornecedoresClick(Sender: TObject);
-    procedure mnuCadastrosClick(Sender: TObject);
-    procedure mnuComprasClick(Sender: TObject);
-    procedure mnuEstoqueClick(Sender: TObject);
-    procedure mnuFinanceiroClick(Sender: TObject);
-    procedure mnuRelatoriosClick(Sender: TObject);
+    procedure mnuItemClick(Sender: TObject);
   private
     FVeu: TForm;
     procedure Marcar(Item: TPanel);
     procedure Abrir(Janela: TForm; Item: TPanel);
+    // REGRA: devolve a tela que cada item do menu abre (nil quando o item nao abre tela).
+    function TelaDoMenu(Item: TObject): TForm;
     procedure AtualizarPainel;
   end;
 
@@ -90,7 +82,7 @@ var
 implementation
 
 uses
-  uGlobais, uConexao, uFormatacao, uPainel, uFrmFrenteCaixa, uFrmPedido, uFrmPedidos, uFrmDevolucoes, uFrmClientes, uFrmProduto, uFrmFornecedor, uFrmCadastros, uFrmCompras, uFrmEstoque, uFrmFinanceiro, uFrmRelatorios;
+  uSessao, uConexao, uFormatacao, uPainel, uGraficoPainel, uVeuModal, uFrmFrenteCaixa, uFrmPedido, uFrmPedidos, uFrmDevolucoes, uFrmClientes, uFrmProduto, uFrmFornecedor, uFrmCadastros, uFrmCompras, uFrmEstoque, uFrmFinanceiro, uFrmRelatorios;
 
 {$R *.lfm}
 
@@ -98,7 +90,7 @@ procedure TFrmPrincipal.FormShow(Sender: TObject);
 begin
   Conectar;
   WindowState := wsMaximized;
-  lblUsuario.Caption := 'Conectado como ' + gUsuario;
+  lblUsuario.Caption := 'Conectado como ' + UsuarioLogado;
   lblData.Caption := FormatDateTime('dd/mm/yyyy', Date) + '   Matriz';
   AtualizarPainel;
   FormResize(nil);
@@ -130,48 +122,8 @@ begin
 end;
 
 procedure TFrmPrincipal.pbGraficoPaint(Sender: TObject);
-var
-  q: TSQLQuery; n, i, x, larg, passo, h, base: Integer; maximo, v: Double;
-  valores: array[0..11] of Double; nomes: array[0..11] of string; s: string;
 begin
-  n := 0; maximo := 1;
-  q := Consultar('select id, total from (select id, total from pedidos order by id desc limit 12) order by id');
-  while not q.EOF do
-  begin
-    nomes[n] := 'Pedido ' + q.Fields[0].AsString;
-    valores[n] := q.Fields[1].AsFloat;
-    if valores[n] > maximo then maximo := valores[n];
-    Inc(n);
-    q.Next;
-  end;
-  q.Free;
-  if n = 0 then Exit;
-  with pbGrafico.Canvas do
-  begin
-    Font.Height := -12;
-    base := pbGrafico.Height - 22;
-    passo := pbGrafico.Width div n;
-    larg := passo * 6 div 10;
-    Pen.Color := $00E3E0D9;
-    Line(0, base, pbGrafico.Width, base);
-    for i := 0 to n - 1 do
-    begin
-      v := valores[i];
-      h := Round((base - 24) * v / maximo);
-      x := i * passo + (passo - larg) div 2;
-      Pen.Style := psClear;
-      Brush.Style := bsSolid;
-      if i = n - 1 then Brush.Color := $001CA6EA else Brush.Color := $00534012;
-      Rectangle(x, base - h, x + larg, base);
-      Pen.Style := psSolid;
-      Brush.Style := bsClear;
-      Font.Color := $002C261B;
-      s := FormatFloat('#,##0', v);
-      TextOut(x + (larg - TextWidth(s)) div 2, base - h - 18, s);
-      Font.Color := $007D7566;
-      TextOut(x + (larg - TextWidth(nomes[i])) div 2, base + 5, nomes[i]);
-    end;
-  end;
+  DesenharGraficoPedidos(pbGrafico);
 end;
 
 procedure TFrmPrincipal.mnuInicioClick(Sender: TObject);
@@ -180,64 +132,32 @@ begin
   AtualizarPainel;
 end;
 
-procedure TFrmPrincipal.mnuCaixaClick(Sender: TObject);
-begin
-  Abrir(FrmFrenteCaixa, mnuCaixa);
-end;
-
 procedure TFrmPrincipal.mnuPedidoClick(Sender: TObject);
 begin
   Abrir(FrmPedido, mnuPedido);
 end;
 
-procedure TFrmPrincipal.mnuPedidosClick(Sender: TObject);
+// REGRA: cada item do menu (menos Inicio e Pedido, que tambem e o botao Novo pedido) abre a tela que lhe corresponde.
+procedure TFrmPrincipal.mnuItemClick(Sender: TObject);
 begin
-  Abrir(FrmPedidos, mnuPedidos);
+  if TelaDoMenu(Sender) <> nil then
+    Abrir(TelaDoMenu(Sender), Sender as TPanel);
 end;
 
-procedure TFrmPrincipal.mnuDevolucoesClick(Sender: TObject);
+function TFrmPrincipal.TelaDoMenu(Item: TObject): TForm;
 begin
-  Abrir(FrmDevolucoes, mnuDevolucoes);
-end;
-
-procedure TFrmPrincipal.mnuClientesClick(Sender: TObject);
-begin
-  Abrir(FrmClientes, mnuClientes);
-end;
-
-procedure TFrmPrincipal.mnuProdutosClick(Sender: TObject);
-begin
-  Abrir(FrmProduto, mnuProdutos);
-end;
-
-procedure TFrmPrincipal.mnuFornecedoresClick(Sender: TObject);
-begin
-  Abrir(FrmFornecedor, mnuFornecedores);
-end;
-
-procedure TFrmPrincipal.mnuCadastrosClick(Sender: TObject);
-begin
-  Abrir(FrmCadastros, mnuCadastros);
-end;
-
-procedure TFrmPrincipal.mnuComprasClick(Sender: TObject);
-begin
-  Abrir(FrmCompras, mnuCompras);
-end;
-
-procedure TFrmPrincipal.mnuEstoqueClick(Sender: TObject);
-begin
-  Abrir(FrmEstoque, mnuEstoque);
-end;
-
-procedure TFrmPrincipal.mnuFinanceiroClick(Sender: TObject);
-begin
-  Abrir(FrmFinanceiro, mnuFinanceiro);
-end;
-
-procedure TFrmPrincipal.mnuRelatoriosClick(Sender: TObject);
-begin
-  Abrir(FrmRelatorios, mnuRelatorios);
+  if Item = mnuCaixa then Result := FrmFrenteCaixa
+  else if Item = mnuPedidos then Result := FrmPedidos
+  else if Item = mnuDevolucoes then Result := FrmDevolucoes
+  else if Item = mnuClientes then Result := FrmClientes
+  else if Item = mnuProdutos then Result := FrmProduto
+  else if Item = mnuFornecedores then Result := FrmFornecedor
+  else if Item = mnuCadastros then Result := FrmCadastros
+  else if Item = mnuCompras then Result := FrmCompras
+  else if Item = mnuEstoque then Result := FrmEstoque
+  else if Item = mnuFinanceiro then Result := FrmFinanceiro
+  else if Item = mnuRelatorios then Result := FrmRelatorios
+  else Result := nil;
 end;
 
 procedure TFrmPrincipal.Marcar(Item: TPanel);
@@ -248,29 +168,12 @@ end;
 
 // abre a tela em modal, escurecendo o fundo
 procedure TFrmPrincipal.Abrir(Janela: TForm; Item: TPanel);
-var
-  canto: TPoint;
 begin
   Marcar(Item);
-  if FVeu = nil then
-  begin
-    FVeu := TForm.CreateNew(Self);
-    FVeu.BorderStyle := bsNone;
-    FVeu.Color := clBlack;
-    FVeu.AlphaBlend := True;
-    FVeu.AlphaBlendValue := 120;
-    FVeu.PopupMode := pmExplicit;
-    FVeu.PopupParent := Self;
-  end;
-  canto := ClientToScreen(Point(0, 0));
-  FVeu.SetBounds(canto.X, canto.Y, ClientWidth, ClientHeight);
-  FVeu.Show;
+  GarantirVeu(FVeu, Self);
   try
-    Janela.PopupMode := pmExplicit;
-    Janela.PopupParent := FVeu;
-    Janela.ShowModal;
+    MostrarModalComVeu(FVeu, Self, Janela);
   finally
-    FVeu.Hide;
     Marcar(mnuInicio);
     AtualizarPainel;
   end;

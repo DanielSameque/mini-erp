@@ -5,7 +5,8 @@ unit uFrmFrenteCaixa;
 interface
 
 uses
-  SysUtils, Classes, SQLDB, Forms, Controls, Dialogs, StdCtrls, ExtCtrls, Grids, Graphics, Types, LCLType;
+  SysUtils, Classes, SQLDB, Forms, Controls, Dialogs, StdCtrls, ExtCtrls, Grids, Graphics, Types, LCLType,
+  uCalculoPedido;
 
 type
   TFrmFrenteCaixa = class(TForm)
@@ -26,6 +27,8 @@ type
     cboForma: TComboBox;
     lblVend: TLabel;
     cboVendedor: TComboBox;
+    lblCli: TLabel;
+    cboCliente: TComboBox;
     pnlRodape: TPanel;
     btnFinalizar: TPanel;
     btnRemover: TPanel;
@@ -39,6 +42,12 @@ type
     procedure btnFinalizarClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+  private
+    FTotais: TTotaisPedido;   // totais da venda em andamento (recalculados a cada mudanca)
+    // REGRA: cliente escolhido no caixa; sem escolha, o consumidor final.
+    function ClienteDaVenda: Integer;
+    // REGRA: a venda so finaliza com itens e dentro do limite de credito do cliente escolhido.
+    function PodeFinalizar: Boolean;
   end;
 
 var
@@ -47,7 +56,7 @@ var
 implementation
 
 uses
-  uGlobais, uConexao, uCombos, uFuncoes, uFormatacao, uPedido, uVendaCaixa;
+  uConexao, uCombos, uFuncoes, uFormatacao, uPedido, uVendaCaixa, uValidaTela;
 
 {$R *.lfm}
 
@@ -56,6 +65,8 @@ begin
   CarregarCombo(cboProduto, 'select id, nome from produtos order by nome');
   CarregarCombo(cboForma, 'select id, nome from formas_pagamento order by id');
   CarregarCombo(cboVendedor, 'select id, nome from vendedores order by id');
+  CarregarCombo(cboCliente, 'select id, nome from clientes order by nome');
+  SelecionarCombo(cboCliente, CONSUMIDOR_FINAL);   // padrao: consumidor final; o operador pode trocar
   edtQtd.Text := '1';
   btnLimparClick(nil);
 end;
@@ -68,14 +79,21 @@ begin
   grd.Cells[0, 0] := 'Cod'; grd.Cells[1, 0] := 'Produto'; grd.Cells[2, 0] := 'Qtd';
   grd.Cells[3, 0] := 'Preco'; grd.Cells[4, 0] := 'Valor';
   grd.ColWidths[0] := 60; grd.ColWidths[1] := 320; grd.ColWidths[2] := 70; grd.ColWidths[3] := 110; grd.ColWidths[4] := 110;
+  SelecionarCombo(cboCliente, CONSUMIDOR_FINAL);   // proxima venda volta ao consumidor final
   cboFormaChange(nil);
 end;
 
 procedure TFrmFrenteCaixa.btnAddClick(Sender: TObject);
 var id, r: Integer; qtd: Double;
 begin
+  if not ComboSelecionado(cboProduto, 'Selecione um produto.') then Exit;
+  if not LerQtdPositiva(edtQtd, qtd) then Exit;
   id := IdDoCombo(cboProduto);
-  qtd := StrToFloatDef(edtQtd.Text, 1);
+  if not TemEstoque(id, qtd) then
+  begin
+    ShowMessage('Estoque insuficiente para ' + cboProduto.Text + '.');
+    Exit;
+  end;
   r := grd.RowCount;
   grd.RowCount := r + 1;
   grd.FixedRows := 1;
@@ -104,22 +122,19 @@ var i: Integer; sub: Double;
 begin
   sub := 0;
   for i := 1 to grd.RowCount - 1 do
-    sub := sub + StrToFloatDef(grd.Cells[4, i], 0);
-  gDesconto := DescontoCaixa(cboForma.Text, sub);
-  gTotal := sub - gDesconto;
-  lblTotal.Caption := Dinheiro(gTotal);
-  lblDesc.Caption := 'Desconto: ' + Dinheiro(gDesconto);
+    sub := sub + StrToFloat(grd.Cells[2, i]) * PrecoProduto(StrToInt(grd.Cells[0, i]));
+  FTotais := TotaisCaixa(ClienteDaVenda, sub);   // regra oficial do pedido
+  lblTotal.Caption := Dinheiro(FTotais.Total);
+  lblDesc.Caption := 'Desconto: ' + Dinheiro(FTotais.Desconto) + '  Imposto: ' + Dinheiro(FTotais.Imposto) +
+    '  Frete: ' + Dinheiro(FTotais.Frete);
 end;
 
 procedure TFrmFrenteCaixa.btnFinalizarClick(Sender: TObject);
 var
-  i: Integer; itens: array of Integer; qtds: array of Double;
+  i, pedido: Integer; itens: array of Integer; qtds: array of Double;
 begin
-  if grd.RowCount < 2 then
-  begin
-    ShowMessage('Nenhum item na venda.');
+  if not PodeFinalizar then
     Exit;
-  end;
   SetLength(itens, grd.RowCount - 1);
   SetLength(qtds, grd.RowCount - 1);
   for i := 1 to grd.RowCount - 1 do
@@ -127,13 +142,36 @@ begin
     itens[i - 1] := StrToInt(grd.Cells[0, i]);
     qtds[i - 1] := StrToFloat(grd.Cells[2, i]);
   end;
-  cboFormaChange(nil);
-  // cliente 6 = consumidor final (fixo)
-  GravarPedido(6, itens, qtds, gTotal + gDesconto, gDesconto, 0, 0, gTotal);
+  pedido := GravarPedido(ClienteDaVenda, itens, qtds, FTotais.Subtotal, FTotais.Desconto, FTotais.Imposto,
+    FTotais.Frete, FTotais.Total);
   Executar('update pedidos set forma_id=' + IntToStr(IdDoCombo(cboForma)) + ', vendedor_id=' +
-    IntToStr(IdDoCombo(cboVendedor)) + ' where id=' + IntToStr(gPedidoAtual));
+    IntToStr(IdDoCombo(cboVendedor)) + ' where id=' + IntToStr(pedido));
   btnLimparClick(nil);
-  lblDesc.Caption := 'Venda ' + IntToStr(gPedidoAtual) + ' registrada';
+  lblDesc.Caption := 'Venda ' + IntToStr(pedido) + ' registrada';
+end;
+
+// REGRA: a venda so finaliza com itens e dentro do limite de credito do cliente escolhido.
+function TFrmFrenteCaixa.PodeFinalizar: Boolean;
+begin
+  Result := False;
+  if grd.RowCount < 2 then
+    ShowMessage('Nenhum item na venda.')
+  else
+  begin
+    cboFormaChange(nil);   // totais atualizados para o cliente escolhido
+    if LimiteImpedeVenda(ClienteDaVenda, FTotais.Total) then
+      ShowMessage('Cliente acima do limite: venda nao registrada.')
+    else
+      Result := True;
+  end;
+end;
+
+// REGRA: cliente escolhido no caixa; sem escolha, o consumidor final.
+function TFrmFrenteCaixa.ClienteDaVenda: Integer;
+begin
+  Result := IdDoCombo(cboCliente);
+  if Result <= 0 then
+    Result := CONSUMIDOR_FINAL;
 end;
 
 procedure TFrmFrenteCaixa.btnVoltarClick(Sender: TObject);

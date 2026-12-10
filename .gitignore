@@ -6,3 +6,14 @@ dados/
 *.res
 *.lps
 backup/
+aprendizado/diario/
+testes/testes
+testes/atual.txt
+testes/lib/
+api/api
+api/api.exe
+api/*.o
+api/lib/
+api/build.log
+web/node_modules/
+web/dist/

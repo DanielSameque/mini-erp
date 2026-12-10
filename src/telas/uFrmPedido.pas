@@ -5,9 +5,13 @@ unit uFrmPedido;
 interface
 
 uses
-  SysUtils, Classes, SQLDB, Forms, Controls, Dialogs, StdCtrls, ExtCtrls, Grids, Graphics, Types, LCLType;
+  SysUtils, Classes, SQLDB, Forms, Controls, Dialogs, StdCtrls, ExtCtrls, Grids, Graphics, Types, LCLType,
+  uCalculoPedido, uCalculoPedidoBanco;
 
 type
+  TIdsPedido = array of Integer;
+  TQtdsPedido = array of Double;
+
   TFrmPedido = class(TForm)
     pnlTopo: TPanel;
     lblTitulo: TLabel;
@@ -35,6 +39,14 @@ type
     procedure btnNotaClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+  private
+    FPedidoId: Integer;   // pedido fechado nesta tela (0 = nenhum)
+    // REGRA: so deixa fechar com itens, cliente selecionado e todas as quantidades maiores que zero.
+    function PodeFechar: Boolean;
+    // REGRA: copia os itens do grid para os arrays e devolve o subtotal (qtd x preco atual do produto).
+    function LerItens(out Itens: TIdsPedido; out Qtds: TQtdsPedido): Double;
+    // REGRA: mostra no memo o numero do pedido e os totais, sempre nas mesmas linhas e formato.
+    procedure MostrarTotais(const Tot: TTotaisPedido);
   end;
 
 var
@@ -43,7 +55,7 @@ var
 implementation
 
 uses
-  uGlobais, uConexao, uFuncoes, uPedido, uNotaFiscal;
+  uConexao, uFuncoes, uPedido, uNotaFiscal, uValidaTela;
 
 {$R *.lfm}
 
@@ -81,15 +93,16 @@ begin
   grd.Cells[3, 0] := 'Preco'; grd.Cells[4, 0] := 'Valor';
   grd.ColWidths[0] := 60; grd.ColWidths[1] := 320; grd.ColWidths[2] := 70; grd.ColWidths[3] := 110; grd.ColWidths[4] := 110;
   memTotais.Clear;
-  gTotal := 0;
-  gPedidoAtual := 0;
+  LimparPedidoAtual;
+  FPedidoId := 0;
 end;
 
 procedure TFrmPedido.btnAddClick(Sender: TObject);
 var id, r: Integer; qtd, preco: Double;
 begin
+  if not ComboSelecionado(cboProduto, 'Selecione um produto.') then Exit;
+  if not LerQtdPositiva(edtQtd, qtd) then Exit;
   id := PtrInt(cboProduto.Items.Objects[cboProduto.ItemIndex]);
-  qtd := StrToFloatDef(edtQtd.Text, 1);
   if not TemEstoque(id, qtd) then
     ShowMessage('Atencao: estoque insuficiente!');
   preco := PrecoProduto(id);
@@ -103,65 +116,73 @@ begin
   grd.Cells[4, r] := FormatFloat('0.00', preco * qtd);
 end;
 
-procedure TFrmPedido.btnFecharClick(Sender: TObject);
-var
-  i, cli: Integer; sub, desc, imp, frete, pct: Double;
-  itens: array of Integer; qtds: array of Double;
+function TFrmPedido.PodeFechar: Boolean;
+var i: Integer;
 begin
+  Result := False;
   if grd.RowCount < 2 then
   begin
     ShowMessage('Pedido sem itens.');
     Exit;
   end;
-  cli := PtrInt(cboCliente.Items.Objects[cboCliente.ItemIndex]);
-  gClienteAtual := cli;
-  gUF := PegaUF(cli);
-  gTipoCliente := PegaTipo(cli);
-  SetLength(itens, grd.RowCount - 1);
-  SetLength(qtds, grd.RowCount - 1);
-  sub := 0;
+  if not ComboSelecionado(cboCliente, 'Selecione um cliente.') then Exit;
+  for i := 1 to grd.RowCount - 1 do
+    if StrToFloatDef(grd.Cells[2, i], 0) <= 0 then
+    begin
+      ShowMessage('Quantidade invalida no item ' + IntToStr(i) + '.');
+      Exit;
+    end;
+  Result := True;
+end;
+
+function TFrmPedido.LerItens(out Itens: TIdsPedido; out Qtds: TQtdsPedido): Double;
+var i: Integer;
+begin
+  SetLength(Itens, grd.RowCount - 1);
+  SetLength(Qtds, grd.RowCount - 1);
+  Result := 0;
   for i := 1 to grd.RowCount - 1 do
   begin
-    itens[i - 1] := StrToInt(grd.Cells[0, i]);
-    qtds[i - 1] := StrToFloat(grd.Cells[2, i]);
-    sub := sub + qtds[i - 1] * PrecoProduto(itens[i - 1]);
+    Itens[i - 1] := StrToInt(grd.Cells[0, i]);
+    Qtds[i - 1] := StrToFloat(grd.Cells[2, i]);
+    Result := Result + Qtds[i - 1] * PrecoProduto(Itens[i - 1]);
   end;
-  // desconto
-  pct := 0;
-  if gTipoCliente = 'A' then pct := 0.10;
-  if gTipoCliente = 'B' then pct := 0.05;
-  if sub > 1000 then pct := pct + 0.03;
-  desc := Int(sub * pct * 100) / 100;   // trunca, NÃO arredondar
-  // imposto
-  if gUF = 'SP' then imp := (sub - desc) * 0.18
-  else if gUF = 'RJ' then imp := (sub - desc) * 0.20
-  else if gUF = 'MG' then imp := (sub - desc) * 0.18
-  else imp := (sub - desc) * 0.12;
-  imp := Int(imp * 100) / 100;
-  // frete grátis a partir de 500
-  if sub - desc < 500 then frete := 45 else frete := 0;
-  gDesconto := desc;
-  gImposto := imp;
-  gFrete := frete;
-  gTotal := sub - desc + imp + frete;
-  if LimiteDisponivel(cli) < gTotal then
-    ShowMessage('Cliente acima do limite!');   // avisa mas grava mesmo assim
-  GravarPedido(cli, itens, qtds, sub, gDesconto, gImposto, gFrete, gTotal);
+end;
+
+procedure TFrmPedido.MostrarTotais(const Tot: TTotaisPedido);
+begin
   memTotais.Lines.Text :=
-    'Pedido no. ' + IntToStr(gPedidoAtual) + LineEnding +
-    'Subtotal: ' + Formata1(sub) + LineEnding +
-    'Desconto: ' + Formata1(desc) + LineEnding +
-    'Imposto:  ' + Formata1(imp) + LineEnding +
-    'Frete:    ' + Formata1(frete) + LineEnding +
-    'TOTAL:    ' + Formata1(gTotal);
+    'Pedido no. ' + IntToStr(FPedidoId) + LineEnding +
+    'Subtotal: ' + Formata1(Tot.Subtotal) + LineEnding +
+    'Desconto: ' + Formata1(Tot.Desconto) + LineEnding +
+    'Imposto:  ' + Formata1(Tot.Imposto) + LineEnding +
+    'Frete:    ' + Formata1(Tot.Frete) + LineEnding +
+    'TOTAL:    ' + Formata1(Tot.Total);
+end;
+
+procedure TFrmPedido.btnFecharClick(Sender: TObject);
+var
+  cli: Integer; tot: TTotaisPedido;
+  itens: TIdsPedido; qtds: TQtdsPedido;
+begin
+  if not PodeFechar then Exit;
+  cli := PtrInt(cboCliente.Items.Objects[cboCliente.ItemIndex]);
+  tot := CalcularTotaisCliente(cli, LerItens(itens, qtds));   // regra oficial do pedido
+  if LimiteDisponivel(cli) < tot.Total then
+  begin
+    ShowMessage('Cliente acima do limite: pedido nao gravado.');
+    Exit;
+  end;
+  FPedidoId := GravarPedido(cli, itens, qtds, tot.Subtotal, tot.Desconto, tot.Imposto, tot.Frete, tot.Total);
+  MostrarTotais(tot);
 end;
 
 procedure TFrmPedido.btnNotaClick(Sender: TObject);
 begin
-  if gPedidoAtual = 0 then
+  if FPedidoId = 0 then
     ShowMessage('Feche o pedido antes.')
   else
-    memTotais.Lines.Add(EmitirNota(gPedidoAtual));
+    memTotais.Lines.Add(EmitirNota(FPedidoId));
 end;
 
 procedure TFrmPedido.btnVoltarClick(Sender: TObject);

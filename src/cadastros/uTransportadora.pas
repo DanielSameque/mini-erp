@@ -14,43 +14,33 @@ procedure ExcluirTransportadora(Id: Integer);
 implementation
 
 uses
-  uConexao, uFormatacao, uGlobais;
+  uConexao, uFormatacao;
 
 function SQLTransportadora(const Filtro: string): string;
 begin
   Result := 'select t.id as "Cod", t.nome as "Nome", t.documento as "CNPJ", t.prazo as "Prazo em dias" ' +
     'from transportadoras t' +
-    ' where t.nome like ' + '''%' + Filtro + '%''' + ' order by t.id';
+    ' where t.nome like ' + QuotedStr('%' + Filtro + '%') + ' order by t.id';
 end;
 
 function SalvarTransportadora(Id: Integer; Anome: string; Adocumento: string; Aprazo: string): Boolean;
-var sql: string;
 begin
+  Result := False;
+  if Trim(Anome) = '' then
+    Exit;
+  if Id = 0 then
+    ExecutarP('insert into transportadoras(nome,documento,prazo) values(:nome,:documento,' +
+      NumeroSQL(StrToFloatDef(Aprazo, 0)) + ')', [Anome, Adocumento])
+  else
+    ExecutarP('update transportadoras set nome=:nome, documento=:documento, prazo=' +
+      NumeroSQL(StrToFloatDef(Aprazo, 0)) + ' where id=' + IntToStr(Id), [Anome, Adocumento]);
   Result := True;
-  try
-    if Id = 0 then
-      sql := 'insert into transportadoras(nome,documento,prazo) values(' +
-        '''' + Anome + '''' + ',' +
-        '''' + Adocumento + '''' + ',' +
-        NumeroSQL(StrToFloatDef(Aprazo, 0)) + ')'
-    else
-      sql := 'update transportadoras set ' +
-        'nome=' + '''' + Anome + '''' +
-        ',documento=' + '''' + Adocumento + '''' +
-        ',prazo=' + NumeroSQL(StrToFloatDef(Aprazo, 0)) +
-        ' where id=' + IntToStr(Id);
-    Executar(sql);
-  except
-  end;
 end;
 
 procedure ExcluirTransportadora(Id: Integer);
 begin
-  try
-    gAux := IntToStr(Id);
-    Executar('delete from transportadoras where id=' + gAux);
-  except
-  end;
+  if Id > 0 then
+    Executar('delete from transportadoras where id=' + IntToStr(Id));
 end;
 
 end.

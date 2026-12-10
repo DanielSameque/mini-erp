@@ -75,7 +75,7 @@ begin
       edt_valor.Text,
       cbo_pago.Text) then
   begin
-    ShowMessage('Preencha o primeiro campo.');
+    ShowMessage('Informe o fornecedor e um valor maior que zero.');
     Exit;
   end;
   Close;

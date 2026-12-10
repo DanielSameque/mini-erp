@@ -8,7 +8,6 @@ uses
   SysUtils;
 
 var
-  gUsuario: string;
   gClienteAtual: Integer;
   gPedidoAtual: Integer;
   gTotal: Double;
@@ -24,8 +23,5 @@ var
 implementation
 
 // variaveis usadas pelo sistema inteiro
-
-initialization
-  gUsuario := 'ADMIN';
 
 end.

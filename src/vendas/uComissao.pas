@@ -18,16 +18,20 @@ function ComissaoVendedor(const Mes: string): Double;
 var q: TSQLQuery;
 begin
   Result := 0;
-  q := Consultar('select total from pedidos where data like ''' + Mes + '%''');
-  while not q.EOF do
-  begin
-    if q.Fields[0].AsFloat > 1500 then
-      Result := Result + q.Fields[0].AsFloat * 0.03
-    else
-      Result := Result + q.Fields[0].AsFloat * 0.02;
-    q.Next;
+  // pedido cancelado nao gera comissao
+  q := ConsultarP('select total from pedidos where data like :mes and coalesce(status,'''')<>''CANCELADO''', [Mes + '%']);
+  try
+    while not q.EOF do
+    begin
+      if q.Fields[0].AsFloat > 1500 then
+        Result := Result + q.Fields[0].AsFloat * 0.03
+      else
+        Result := Result + q.Fields[0].AsFloat * 0.02;
+      q.Next;
+    end;
+  finally
+    q.Free;
   end;
-  q.Free;
 end;
 
 end.

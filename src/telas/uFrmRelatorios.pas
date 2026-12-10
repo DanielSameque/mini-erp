@@ -26,6 +26,8 @@ type
     FDados: TDadosRelatorio;
     FAtual: Integer;
     function TopoDoItem(Indice: Integer): Integer;
+    // REGRA: desenha um item do catalogo na altura Y (titulo do grupo quando muda, destaque no item aberto).
+    procedure DesenharItem(Indice, Y: Integer);
   public
     procedure Abrir(Indice: Integer);
     property Dados: TDadosRelatorio read FDados;
@@ -59,40 +61,41 @@ begin
   end;
 end;
 
-procedure TFrmRelatorios.pbCatalogoPaint(Sender: TObject);
-var
-  i, Y: Integer;
+procedure TFrmRelatorios.DesenharItem(Indice, Y: Integer);
 begin
   with pbCatalogo.Canvas do
   begin
-    for i := 0 to QuantidadeRelatorios - 1 do
+    Brush.Style := bsClear;
+    if (Indice = 0) or (GrupoRelatorio(Indice) <> GrupoRelatorio(Indice - 1)) then
     begin
-      Y := TopoDoItem(i);
-      Brush.Style := bsClear;
-      if (i = 0) or (GrupoRelatorio(i) <> GrupoRelatorio(i - 1)) then
-      begin
-        Font.Height := -12;
-        Font.Style := [];
-        Font.Color := $007D7566;
-        TextOut(14, Y - 22, GrupoRelatorio(i));
-      end;
-      if i = FAtual then
-      begin
-        Brush.Style := bsSolid;
-        Brush.Color := clWhite;
-        FillRect(0, Y, pbCatalogo.Width, Y + ALT_ITEM);
-        Brush.Color := $001CA6EA;
-        FillRect(0, Y, 4, Y + ALT_ITEM);
-        Brush.Style := bsClear;
-        Font.Style := [fsBold];
-      end
-      else
-        Font.Style := [];
-      Font.Height := -14;
-      Font.Color := $002C261B;
-      TextOut(14, Y + 6, NomeRelatorio(i));
+      Font.Height := -12;
+      Font.Style := [];
+      Font.Color := $007D7566;
+      TextOut(14, Y - 22, GrupoRelatorio(Indice));
     end;
+    Font.Style := [];
+    if Indice = FAtual then
+    begin
+      Brush.Style := bsSolid;
+      Brush.Color := clWhite;
+      FillRect(0, Y, pbCatalogo.Width, Y + ALT_ITEM);
+      Brush.Color := $001CA6EA;
+      FillRect(0, Y, 4, Y + ALT_ITEM);
+      Brush.Style := bsClear;
+      Font.Style := [fsBold];
+    end;
+    Font.Height := -14;
+    Font.Color := $002C261B;
+    TextOut(14, Y + 6, NomeRelatorio(Indice));
   end;
+end;
+
+procedure TFrmRelatorios.pbCatalogoPaint(Sender: TObject);
+var
+  i: Integer;
+begin
+  for i := 0 to QuantidadeRelatorios - 1 do
+    DesenharItem(i, TopoDoItem(i));
 end;
 
 procedure TFrmRelatorios.pbCatalogoMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);

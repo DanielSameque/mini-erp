@@ -73,11 +73,15 @@ end;
 
 procedure TFrmFuncionarioCad.btnSalvarClick(Sender: TObject);
 begin
-  SalvarFuncionario(FId, edt_nome.Text,
+  if not SalvarFuncionario(FId, edt_nome.Text,
       edt_cargo.Text,
       edt_salario.Text,
       edt_admissao.Text,
-      edt_senha.Text);
+      edt_senha.Text) then
+  begin
+    ShowMessage('Informe nome, cargo e senha do funcionario.');
+    Exit;
+  end;
   Close;
 end;
 

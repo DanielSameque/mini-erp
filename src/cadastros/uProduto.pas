@@ -25,6 +25,19 @@ begin
     ' where t.nome like ' + QuotedStr('%' + Filtro + '%') + ' order by t.id';
 end;
 
+// REGRA: preenche os parametros da gravacao de produto convertendo os textos da tela (invalido vira 0).
+procedure PreencherParamsProduto(q: TSQLQuery; Anome, Apreco, Aestoque, Aminimo, Acusto, Acodigo, Acategoria_id, Amarca_id: string);
+begin
+  q.Params.ParamByName('nome').AsString := Trim(Anome);
+  q.Params.ParamByName('preco').AsFloat := StrToFloatDef(Apreco, 0);
+  q.Params.ParamByName('estoque').AsFloat := StrToFloatDef(Aestoque, 0);
+  q.Params.ParamByName('minimo').AsFloat := StrToFloatDef(Aminimo, 0);
+  q.Params.ParamByName('custo').AsFloat := StrToFloatDef(Acusto, 0);
+  q.Params.ParamByName('codigo').AsString := Trim(Acodigo);
+  q.Params.ParamByName('categoria_id').AsInteger := StrToIntDef(Acategoria_id, 0);
+  q.Params.ParamByName('marca_id').AsInteger := StrToIntDef(Amarca_id, 0);
+end;
+
 function SalvarProduto(Id: Integer; Anome: string; Apreco: string; Aestoque: string; Aminimo: string; Acusto: string; Acodigo: string; Acategoria_id: string; Amarca_id: string): Boolean;
 var
   q: TSQLQuery;
@@ -42,14 +55,7 @@ begin
     else
       q.SQL.Text := 'update produtos set nome=:nome, preco=:preco, estoque=:estoque, minimo=:minimo, custo=:custo, codigo=:codigo, categoria_id=:categoria_id, marca_id=:marca_id ' +
         'where id=' + IntToStr(Id);
-    q.Params.ParamByName('nome').AsString := Trim(Anome);
-    q.Params.ParamByName('preco').AsFloat := StrToFloatDef(Apreco, 0);
-    q.Params.ParamByName('estoque').AsFloat := StrToFloatDef(Aestoque, 0);
-    q.Params.ParamByName('minimo').AsFloat := StrToFloatDef(Aminimo, 0);
-    q.Params.ParamByName('custo').AsFloat := StrToFloatDef(Acusto, 0);
-    q.Params.ParamByName('codigo').AsString := Trim(Acodigo);
-    q.Params.ParamByName('categoria_id').AsInteger := StrToIntDef(Acategoria_id, 0);
-    q.Params.ParamByName('marca_id').AsInteger := StrToIntDef(Amarca_id, 0);
+    PreencherParamsProduto(q, Anome, Apreco, Aestoque, Aminimo, Acusto, Acodigo, Acategoria_id, Amarca_id);
     q.ExecSQL;
     Transacao.CommitRetaining;
     Result := True;

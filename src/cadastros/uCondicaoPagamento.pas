@@ -33,13 +33,13 @@ begin
   if Id = 0 then
     sql := 'insert into condicoes(nome,parcelas,dias) values(' +
       QuotedStr(Anome) + ',' +
-      NumeroSQL(StrToFloatDef(Aparcelas, 0)) + ',' +
-      NumeroSQL(StrToFloatDef(Adias, 0)) + ')'
+      IntToStr(StrToIntDef(Aparcelas, 0)) + ',' +
+      IntToStr(StrToIntDef(Adias, 0)) + ')'
   else
     sql := 'update condicoes set ' +
       'nome=' + QuotedStr(Anome) +
-      ',parcelas=' + NumeroSQL(StrToFloatDef(Aparcelas, 0)) +
-      ',dias=' + NumeroSQL(StrToFloatDef(Adias, 0)) +
+      ',parcelas=' + IntToStr(StrToIntDef(Aparcelas, 0)) +
+      ',dias=' + IntToStr(StrToIntDef(Adias, 0)) +
       ' where id=' + IntToStr(Id);
   Executar(sql);
   Registrar('gravacao em condicoes');

@@ -55,7 +55,7 @@ begin
   venc := grdReceber.Cells[2, grdReceber.Row];
   v := StrToFloatDef(grdReceber.Cells[3, grdReceber.Row], 0);
   v := ValorComJuros(v, EncodeDate(StrToInt(Copy(venc, 1, 4)), StrToInt(Copy(venc, 6, 2)), StrToInt(Copy(venc, 9, 2))), Date);
-  BaixarTitulo(id);
+  BaixarTitulo(id, v);   // grava o valor efetivamente recebido, com juros
   FormShow(nil);
   mem.Lines.Add('Recebido ' + Dinheiro(v) + ' | boleto ' + LinhaBoleto(id, v));
 end;

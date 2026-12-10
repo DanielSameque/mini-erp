@@ -14,45 +14,33 @@ procedure ExcluirFornecedor(Id: Integer);
 implementation
 
 uses
-  uConexao, uFormatacao, uGlobais;
+  uConexao, uFormatacao;
 
 function SQLFornecedor(const Filtro: string): string;
 begin
   Result := 'select t.id as "Cod", t.nome as "Nome", t.documento as "CNPJ", t.telefone as "Telefone", t' +
     '.email as "E-mail" from fornecedores t' +
-    ' where t.nome like ' + '''%' + Filtro + '%''' + ' order by t.id';
+    ' where t.nome like ' + QuotedStr('%' + Filtro + '%') + ' order by t.id';
 end;
 
 function SalvarFornecedor(Id: Integer; Anome: string; Adocumento: string; Atelefone: string; Aemail: string): Boolean;
-var sql: string;
 begin
+  Result := False;
+  if Trim(Anome) = '' then
+    Exit;
+  if Id = 0 then
+    ExecutarP('insert into fornecedores(nome,documento,telefone,email) ' +
+      'values(:nome,:documento,:telefone,:email)', [Anome, Adocumento, Atelefone, Aemail])
+  else
+    ExecutarP('update fornecedores set nome=:nome, documento=:documento, telefone=:telefone, ' +
+      'email=:email where id=' + IntToStr(Id), [Anome, Adocumento, Atelefone, Aemail]);
   Result := True;
-  try
-    if Id = 0 then
-      sql := 'insert into fornecedores(nome,documento,telefone,email) values(' +
-        '''' + Anome + '''' + ',' +
-        '''' + Adocumento + '''' + ',' +
-        '''' + Atelefone + '''' + ',' +
-        '''' + Aemail + '''' + ')'
-    else
-      sql := 'update fornecedores set ' +
-        'nome=' + '''' + Anome + '''' +
-        ',documento=' + '''' + Adocumento + '''' +
-        ',telefone=' + '''' + Atelefone + '''' +
-        ',email=' + '''' + Aemail + '''' +
-        ' where id=' + IntToStr(Id);
-    Executar(sql);
-  except
-  end;
 end;
 
 procedure ExcluirFornecedor(Id: Integer);
 begin
-  try
-    gAux := IntToStr(Id);
-    Executar('delete from fornecedores where id=' + gAux);
-  except
-  end;
+  if Id > 0 then
+    Executar('delete from fornecedores where id=' + IntToStr(Id));
 end;
 
 end.

@@ -8,13 +8,15 @@ uses
   SysUtils;
 
 procedure GerarTitulo(PedidoId: Integer; Valor: Double);
-procedure BaixarTitulo(Id: Integer);
+procedure BaixarTitulo(Id: Integer); overload;
+// REGRA: baixa o titulo gravando como valor o que foi recebido (ex.: com juros), pois receber nao tem coluna propria.
+procedure BaixarTitulo(Id: Integer; ValorRecebido: Double); overload;
 function SQLReceber: string;
 
 implementation
 
 uses
-  uConexao, uFormatacao;
+  uConexao, uFormatacao, uLog;
 
 procedure GerarTitulo(PedidoId: Integer; Valor: Double);
 begin
@@ -23,12 +25,24 @@ begin
     Executar('insert into receber(pedido_id,vencimento,valor,pago) values(' + IntToStr(PedidoId) + ',''' +
       DataSQL(Date + 30) + ''',' + NumeroSQL(Valor) + ',0)');
   except
+    on E: Exception do
+    begin
+      Registrar('GerarTitulo pedido ' + IntToStr(PedidoId) + ' falhou: ' + E.Message);
+      raise;
+    end;
   end;
 end;
 
 procedure BaixarTitulo(Id: Integer);
 begin
   Executar('update receber set pago=1 where id=' + IntToStr(Id));
+end;
+
+// REGRA: baixa o titulo gravando como valor o que foi recebido (ex.: com juros), pois receber nao tem coluna propria.
+procedure BaixarTitulo(Id: Integer; ValorRecebido: Double);
+begin
+  ExecutarP('update receber set valor=:valor, pago=1 where id=:id', [ValorRecebido, Id]);
+  Registrar('titulo ' + IntToStr(Id) + ' baixado com ' + FormatFloat('0.00', ValorRecebido));
 end;
 
 function SQLReceber: string;

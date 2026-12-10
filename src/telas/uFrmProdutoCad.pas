@@ -35,6 +35,9 @@ type
     procedure btnSalvarClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+  private
+    // REGRA: preenche os campos com o produto gravado FId (nada muda se o id nao existe).
+    procedure CarregarProduto;
   public
     FId: Integer;
   end;
@@ -49,8 +52,28 @@ uses
 
 {$R *.lfm}
 
-procedure TFrmProdutoCad.FormShow(Sender: TObject);
+procedure TFrmProdutoCad.CarregarProduto;
 var q: TSQLQuery;
+begin
+  q := Consultar('select * from produtos where id=' + IntToStr(FId));
+  try
+    if not q.EOF then
+    begin
+      edt_nome.Text := q.FieldByName('nome').AsString;
+      edt_preco.Text := q.FieldByName('preco').AsString;
+      edt_estoque.Text := q.FieldByName('estoque').AsString;
+      edt_minimo.Text := q.FieldByName('minimo').AsString;
+      edt_custo.Text := q.FieldByName('custo').AsString;
+      edt_codigo.Text := q.FieldByName('codigo').AsString;
+      SelecionarCombo(cbo_categoria_id, q.FieldByName('categoria_id').AsInteger);
+      SelecionarCombo(cbo_marca_id, q.FieldByName('marca_id').AsInteger);
+    end;
+  finally
+    q.Free;
+  end;
+end;
+
+procedure TFrmProdutoCad.FormShow(Sender: TObject);
 begin
   CarregarCombo(cbo_categoria_id, 'select id, nome from categorias order by nome');
   CarregarCombo(cbo_marca_id, 'select id, nome from marcas order by nome');
@@ -63,24 +86,7 @@ begin
   cbo_categoria_id.ItemIndex := -1;
   cbo_marca_id.ItemIndex := -1;
   if FId > 0 then
-  begin
-    q := Consultar('select * from produtos where id=' + IntToStr(FId));
-    try
-      if not q.EOF then
-      begin
-        edt_nome.Text := q.FieldByName('nome').AsString;
-        edt_preco.Text := q.FieldByName('preco').AsString;
-        edt_estoque.Text := q.FieldByName('estoque').AsString;
-        edt_minimo.Text := q.FieldByName('minimo').AsString;
-        edt_custo.Text := q.FieldByName('custo').AsString;
-        edt_codigo.Text := q.FieldByName('codigo').AsString;
-        SelecionarCombo(cbo_categoria_id, q.FieldByName('categoria_id').AsInteger);
-        SelecionarCombo(cbo_marca_id, q.FieldByName('marca_id').AsInteger);
-      end;
-    finally
-      q.Free;
-    end;
-  end;
+    CarregarProduto;
   if edt_nome.CanFocus then
     edt_nome.SetFocus;
 end;

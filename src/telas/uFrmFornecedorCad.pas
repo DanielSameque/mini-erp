@@ -69,10 +69,14 @@ end;
 
 procedure TFrmFornecedorCad.btnSalvarClick(Sender: TObject);
 begin
-  SalvarFornecedor(FId, edt_nome.Text,
+  if not SalvarFornecedor(FId, edt_nome.Text,
       edt_documento.Text,
       edt_telefone.Text,
-      edt_email.Text);
+      edt_email.Text) then
+  begin
+    ShowMessage('Informe o nome do fornecedor.');
+    Exit;
+  end;
   Close;
 end;
 

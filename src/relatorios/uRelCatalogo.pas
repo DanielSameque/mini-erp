@@ -34,25 +34,30 @@ type
     TituloGrafico: string;
   end;
 
+  TDefinicao = record
+    Nome, Grupo, Descricao: string;
+    Rotulo, Grafico, Somar: string;  // nomes de colunas
+  end;
+
 function QuantidadeRelatorios: Integer;
 function NomeRelatorio(Indice: Integer): string;
 function GrupoRelatorio(Indice: Integer): string;
 function SQLRelatorio(Indice: Integer): string;
 procedure MontarRelatorio(Indice: Integer; out Dados: TDadosRelatorio);
 function FormatarCelula(Tipo: TTipoColuna; const Celula: TCelula): string;
+// REGRA: definicao (nome, grupo, descricao, rotulo, grafico e colunas a somar) do relatorio Indice.
+function DefinicaoRelatorio(Indice: Integer): TDefinicao;
+// REGRA: acrescenta um resumo ao fim da lista, na ordem de chamada.
+procedure NovoResumo(var Dados: TDadosRelatorio; const Valor, Legenda: string; Alerta: Boolean = False);
+// REGRA: define as colunas pelo nome, com o tipo deduzido do nome e sem totalizar.
+procedure DefinirColunas(var Dados: TDadosRelatorio; const Nomes: array of string);
 
 implementation
 
 uses
-  uConexao, uCliente, uContasReceber, uRelVendas, uRelMaisVendidos, uRelVendasMes, uRelVendedor,
+  uRelMontagem, uCliente, uContasReceber, uRelMaisVendidos, uRelVendasMes, uRelVendedor,
   uRelCategoria, uRelPagamento, uRelMargem, uRelSemGiro, uRelValorEstoque, uRelCompras, uRelFluxo,
   uRelInadimplencia, uRelDevolucoes;
-
-type
-  TDefinicao = record
-    Nome, Grupo, Descricao: string;
-    Rotulo, Grafico, Somar: string;  // nomes de colunas
-  end;
 
 const
   TOTAL_RELATORIOS = 16;
@@ -88,6 +93,11 @@ end;
 function GrupoRelatorio(Indice: Integer): string;
 begin
   Result := DEFINICOES[Indice].Grupo;
+end;
+
+function DefinicaoRelatorio(Indice: Integer): TDefinicao;
+begin
+  Result := DEFINICOES[Indice];
 end;
 
 function SQLRelatorio(Indice: Integer): string;
@@ -170,138 +180,6 @@ begin
     Dados.Tipos[i] := TipoDaColuna(Nomes[i]);
     Dados.Totalizar[i] := False;
   end;
-end;
-
-function ValorEmTexto(const Texto: string): Double;
-var
-  s: string;
-begin
-  s := StringReplace(Trim(Texto), 'R$', '', []);
-  s := StringReplace(s, '.', '', [rfReplaceAll]);
-  Result := StrToFloatDef(Trim(s), 0);
-end;
-
-// A conferencia aproveita o relatorio antigo (uRelVendas) e so apresenta o resultado.
-procedure MontarConferencia(var Dados: TDadosRelatorio);
-var
-  Saida, Partes: TStringList;
-  i, n, Divergentes: Integer;
-  Gravado, Recalculado, Soma, Diferenca: Double;
-begin
-  DefinirColunas(Dados, ['Pedido', 'Cliente', 'Gravado', 'Recalculado', 'Diferenca']);
-  Dados.Tipos[2] := tcDinheiro;
-  Dados.Tipos[3] := tcDinheiro;
-  Dados.Tipos[4] := tcDinheiro;
-  Dados.Totalizar[2] := True;
-  Dados.Totalizar[3] := True;
-  Dados.Totalizar[4] := True;
-  Divergentes := 0;
-  Soma := 0;
-  Saida := TStringList.Create;
-  Partes := TStringList.Create;
-  try
-    RelatorioVendas(Saida);
-    Partes.Delimiter := '|';
-    Partes.StrictDelimiter := True;
-    for i := 0 to Saida.Count - 1 do
-    begin
-      Partes.DelimitedText := Saida[i];
-      if (Partes.Count <> 4) or (StrToIntDef(Trim(Partes[0]), -1) < 0) then
-        Continue;
-      Gravado := ValorEmTexto(Partes[2]);
-      Recalculado := ValorEmTexto(Partes[3]);
-      Diferenca := Recalculado - Gravado;
-      n := Length(Dados.Linhas);
-      SetLength(Dados.Linhas, n + 1);
-      SetLength(Dados.Linhas[n], 5);
-      SetLength(Dados.Destacar, n + 1);
-      Dados.Linhas[n][0].Texto := Trim(Partes[0]);
-      Dados.Linhas[n][1].Texto := Trim(Partes[1]);
-      Dados.Linhas[n][2].Numero := Gravado;
-      Dados.Linhas[n][3].Numero := Recalculado;
-      Dados.Linhas[n][4].Numero := Diferenca;
-      Dados.Destacar[n] := Abs(Diferenca) > 0.001;
-      if Dados.Destacar[n] then
-      begin
-        Inc(Divergentes);
-        Soma := Soma + Abs(Diferenca);
-      end;
-    end;
-  finally
-    Partes.Free;
-    Saida.Free;
-  end;
-  NovoResumo(Dados, IntToStr(Length(Dados.Linhas)), 'pedidos conferidos');
-  NovoResumo(Dados, IntToStr(Divergentes), 'com total divergente', Divergentes > 0);
-  NovoResumo(Dados, 'R$ ' + FormatFloat('#,##0.00', Soma), 'somando as diferenças', Soma > 0);
-end;
-
-function LegendaDoTotal(const Coluna: string): string;
-begin
-  if Coluna = 'Total' then Result := 'total geral'
-  else if Coluna = 'Comissao' then Result := 'em comissões'
-  else if Coluna = 'Saidas' then Result := 'a pagar'
-  else if Coluna = 'Entradas' then Result := 'a receber'
-  else if Coluna = 'Custo' then Result := 'valor a custo'
-  else if Coluna = 'Valor' then Result := 'valor total'
-  else if Coluna = 'Receita' then Result := 'receita total'
-  else if Coluna = 'Limite' then Result := 'em limites de crédito'
-  else Result := 'em ' + LowerCase(Coluna);
-end;
-
-procedure MontarPorSQL(Indice: Integer; var Dados: TDadosRelatorio);
-var
-  q: TSQLQuery;
-  i, n, c: Integer;
-  Nomes: array of string;
-  Soma: Double;
-  Somar: string;
-begin
-  q := Consultar(SQLRelatorio(Indice));
-  try
-    SetLength(Nomes, q.FieldCount);
-    for i := 0 to q.FieldCount - 1 do
-      Nomes[i] := q.Fields[i].FieldName;
-    DefinirColunas(Dados, Nomes);
-    while not q.EOF do
-    begin
-      n := Length(Dados.Linhas);
-      SetLength(Dados.Linhas, n + 1);
-      SetLength(Dados.Linhas[n], q.FieldCount);
-      SetLength(Dados.Destacar, n + 1);
-      for i := 0 to q.FieldCount - 1 do
-      begin
-        Dados.Linhas[n][i].Texto := q.Fields[i].AsString;
-        if Dados.Tipos[i] in [tcNumero, tcDinheiro, tcPercentual] then
-          Dados.Linhas[n][i].Numero := q.Fields[i].AsFloat;
-      end;
-      q.Next;
-    end;
-  finally
-    q.Free;
-  end;
-
-  Somar := ',' + DEFINICOES[Indice].Somar + ',';
-  NovoResumo(Dados, IntToStr(Length(Dados.Linhas)), 'registros');
-  for c := 0 to High(Dados.Colunas) do
-  begin
-    Dados.Totalizar[c] := Pos(',' + Dados.Colunas[c] + ',', Somar) > 0;
-    if Dados.Colunas[c] = DEFINICOES[Indice].Rotulo then
-      Dados.ColunaRotulo := c;
-    if Dados.Colunas[c] = DEFINICOES[Indice].Grafico then
-      Dados.ColunaGrafico := c;
-    if Dados.Totalizar[c] and (Dados.Tipos[c] = tcDinheiro) and (Length(Dados.Resumos) < 4) then
-    begin
-      Soma := 0;
-      for i := 0 to High(Dados.Linhas) do
-        Soma := Soma + Dados.Linhas[i][c].Numero;
-      NovoResumo(Dados, 'R$ ' + FormatFloat('#,##0.00', Soma), LegendaDoTotal(Dados.Colunas[c]));
-    end;
-  end;
-  if Dados.ColunaRotulo < 0 then
-    Dados.ColunaGrafico := -1;
-  if Dados.ColunaGrafico >= 0 then
-    Dados.TituloGrafico := Dados.Colunas[Dados.ColunaGrafico] + ' por ' + LowerCase(Dados.Colunas[Dados.ColunaRotulo]);
 end;
 
 procedure MontarRelatorio(Indice: Integer; out Dados: TDadosRelatorio);

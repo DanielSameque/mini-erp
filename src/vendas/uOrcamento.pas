@@ -12,14 +12,12 @@ function TotalOrcamento(ClienteId: Integer; Subtotal: Double): Double;
 implementation
 
 uses
-  uFuncoes;
+  uCalculoPedidoBanco;
 
+// REGRA: o orcamento usa o mesmo total oficial do pedido (frete sobre o valor liquido).
 function TotalOrcamento(ClienteId: Integer; Subtotal: Double): Double;
-var d, i: Double;
 begin
-  d := Processa(1, ClienteId, Subtotal);
-  i := Processa(2, ClienteId, Subtotal - d);
-  Result := Subtotal - d + i + Processa(3, 0, Subtotal);
+  Result := CalcularTotaisCliente(ClienteId, Subtotal).Total;
 end;
 
 end.

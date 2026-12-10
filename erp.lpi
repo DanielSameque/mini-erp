@@ -4,7 +4,7 @@
     <Version Value="12"/>
     <General><MainUnit Value="0"/><Title Value="Mini ERP"/><UseAppBundle Value="True"/></General>
     <RequiredPackages Count="2"><Item1><PackageName Value="SQLDBLaz"/></Item1><Item2><PackageName Value="LCL"/></Item2></RequiredPackages>
-    <Units Count="125">
+    <Units Count="138">
       <Unit0><Filename Value="erp.lpr"/><IsPartOfProject Value="True"/></Unit0>
       <Unit1><Filename Value="src/comum/uGlobais.pas"/><IsPartOfProject Value="True"/></Unit1>
       <Unit2><Filename Value="src/comum/uConfig.pas"/><IsPartOfProject Value="True"/></Unit2>
@@ -40,96 +40,109 @@
       <Unit32><Filename Value="src/vendas/uPedido.pas"/><IsPartOfProject Value="True"/></Unit32>
       <Unit33><Filename Value="src/vendas/uOrcamento.pas"/><IsPartOfProject Value="True"/></Unit33>
       <Unit34><Filename Value="src/vendas/uComissao.pas"/><IsPartOfProject Value="True"/></Unit34>
-      <Unit35><Filename Value="src/fiscal/uICMS.pas"/><IsPartOfProject Value="True"/></Unit35>
-      <Unit36><Filename Value="src/fiscal/uCFOP.pas"/><IsPartOfProject Value="True"/></Unit36>
-      <Unit37><Filename Value="src/fiscal/uImpostos.pas"/><IsPartOfProject Value="True"/></Unit37>
-      <Unit38><Filename Value="src/fiscal/uNotaFiscal.pas"/><IsPartOfProject Value="True"/></Unit38>
-      <Unit39><Filename Value="src/financeiro/uJuros.pas"/><IsPartOfProject Value="True"/></Unit39>
-      <Unit40><Filename Value="src/financeiro/uContasReceber.pas"/><IsPartOfProject Value="True"/></Unit40>
-      <Unit41><Filename Value="src/financeiro/uContasPagar.pas"/><IsPartOfProject Value="True"/></Unit41>
-      <Unit42><Filename Value="src/financeiro/uCaixa.pas"/><IsPartOfProject Value="True"/></Unit42>
-      <Unit43><Filename Value="src/financeiro/uBoleto.pas"/><IsPartOfProject Value="True"/></Unit43>
-      <Unit44><Filename Value="src/estoque/uEstoque.pas"/><IsPartOfProject Value="True"/></Unit44>
-      <Unit45><Filename Value="src/estoque/uMovimento.pas"/><IsPartOfProject Value="True"/></Unit45>
-      <Unit46><Filename Value="src/estoque/uInventario.pas"/><IsPartOfProject Value="True"/></Unit46>
-      <Unit47><Filename Value="src/estoque/uReposicao.pas"/><IsPartOfProject Value="True"/></Unit47>
-      <Unit48><Filename Value="src/relatorios/uRelVendas.pas"/><IsPartOfProject Value="True"/></Unit48>
-      <Unit49><Filename Value="src/relatorios/uRelClientes.pas"/><IsPartOfProject Value="True"/></Unit49>
-      <Unit50><Filename Value="src/relatorios/uRelEstoque.pas"/><IsPartOfProject Value="True"/></Unit50>
-      <Unit51><Filename Value="src/relatorios/uRelFinanceiro.pas"/><IsPartOfProject Value="True"/></Unit51>
-      <Unit52><Filename Value="src/relatorios/uExportaCSV.pas"/><IsPartOfProject Value="True"/></Unit52>
-      <Unit53><Filename Value="src/telas/uFrmClientes.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmClientes"/><ResourceBaseClass Value="Form"/></Unit53>
-      <Unit54><Filename Value="src/telas/uFrmClientesCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmClientesCad"/><ResourceBaseClass Value="Form"/></Unit54>
-      <Unit55><Filename Value="src/telas/uFrmPedido.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPedido"/><ResourceBaseClass Value="Form"/></Unit55>
-      <Unit56><Filename Value="src/telas/uFrmFinanceiro.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFinanceiro"/><ResourceBaseClass Value="Form"/></Unit56>
-      <Unit57><Filename Value="src/telas/uFrmEstoque.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmEstoque"/><ResourceBaseClass Value="Form"/></Unit57>
-      <Unit58><Filename Value="src/comum/uCombos.pas"/><IsPartOfProject Value="True"/></Unit58>
-      <Unit59><Filename Value="src/telas/uFrmProduto.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmProduto"/><ResourceBaseClass Value="Form"/></Unit59>
-      <Unit60><Filename Value="src/telas/uFrmProdutoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmProdutoCad"/><ResourceBaseClass Value="Form"/></Unit60>
-      <Unit61><Filename Value="src/telas/uFrmFornecedor.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFornecedor"/><ResourceBaseClass Value="Form"/></Unit61>
-      <Unit62><Filename Value="src/telas/uFrmFornecedorCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFornecedorCad"/><ResourceBaseClass Value="Form"/></Unit62>
-      <Unit63><Filename Value="src/telas/uFrmVendedor.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmVendedor"/><ResourceBaseClass Value="Form"/></Unit63>
-      <Unit64><Filename Value="src/telas/uFrmVendedorCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmVendedorCad"/><ResourceBaseClass Value="Form"/></Unit64>
-      <Unit65><Filename Value="src/telas/uFrmTransportadora.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmTransportadora"/><ResourceBaseClass Value="Form"/></Unit65>
-      <Unit66><Filename Value="src/telas/uFrmTransportadoraCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmTransportadoraCad"/><ResourceBaseClass Value="Form"/></Unit66>
-      <Unit67><Filename Value="src/telas/uFrmCategoria.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCategoria"/><ResourceBaseClass Value="Form"/></Unit67>
-      <Unit68><Filename Value="src/telas/uFrmCategoriaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCategoriaCad"/><ResourceBaseClass Value="Form"/></Unit68>
-      <Unit69><Filename Value="src/telas/uFrmMarca.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmMarca"/><ResourceBaseClass Value="Form"/></Unit69>
-      <Unit70><Filename Value="src/telas/uFrmMarcaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmMarcaCad"/><ResourceBaseClass Value="Form"/></Unit70>
-      <Unit71><Filename Value="src/telas/uFrmUnidadeMedida.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmUnidadeMedida"/><ResourceBaseClass Value="Form"/></Unit71>
-      <Unit72><Filename Value="src/telas/uFrmUnidadeMedidaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmUnidadeMedidaCad"/><ResourceBaseClass Value="Form"/></Unit72>
-      <Unit73><Filename Value="src/telas/uFrmFormaPagamento.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFormaPagamento"/><ResourceBaseClass Value="Form"/></Unit73>
-      <Unit74><Filename Value="src/telas/uFrmFormaPagamentoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFormaPagamentoCad"/><ResourceBaseClass Value="Form"/></Unit74>
-      <Unit75><Filename Value="src/telas/uFrmCondicaoPagamento.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCondicaoPagamento"/><ResourceBaseClass Value="Form"/></Unit75>
-      <Unit76><Filename Value="src/telas/uFrmCondicaoPagamentoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCondicaoPagamentoCad"/><ResourceBaseClass Value="Form"/></Unit76>
-      <Unit77><Filename Value="src/telas/uFrmCidade.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCidade"/><ResourceBaseClass Value="Form"/></Unit77>
-      <Unit78><Filename Value="src/telas/uFrmCidadeCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCidadeCad"/><ResourceBaseClass Value="Form"/></Unit78>
-      <Unit79><Filename Value="src/telas/uFrmBanco.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmBanco"/><ResourceBaseClass Value="Form"/></Unit79>
-      <Unit80><Filename Value="src/telas/uFrmBancoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmBancoCad"/><ResourceBaseClass Value="Form"/></Unit80>
-      <Unit81><Filename Value="src/telas/uFrmLoja.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmLoja"/><ResourceBaseClass Value="Form"/></Unit81>
-      <Unit82><Filename Value="src/telas/uFrmLojaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmLojaCad"/><ResourceBaseClass Value="Form"/></Unit82>
-      <Unit83><Filename Value="src/telas/uFrmPontoCaixa.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPontoCaixa"/><ResourceBaseClass Value="Form"/></Unit83>
-      <Unit84><Filename Value="src/telas/uFrmPontoCaixaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPontoCaixaCad"/><ResourceBaseClass Value="Form"/></Unit84>
-      <Unit85><Filename Value="src/telas/uFrmFuncionario.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFuncionario"/><ResourceBaseClass Value="Form"/></Unit85>
-      <Unit86><Filename Value="src/telas/uFrmFuncionarioCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFuncionarioCad"/><ResourceBaseClass Value="Form"/></Unit86>
-      <Unit87><Filename Value="src/telas/uFrmCentroCusto.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCentroCusto"/><ResourceBaseClass Value="Form"/></Unit87>
-      <Unit88><Filename Value="src/telas/uFrmCentroCustoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCentroCustoCad"/><ResourceBaseClass Value="Form"/></Unit88>
-      <Unit89><Filename Value="src/telas/uFrmCampanha.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCampanha"/><ResourceBaseClass Value="Form"/></Unit89>
-      <Unit90><Filename Value="src/telas/uFrmCampanhaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCampanhaCad"/><ResourceBaseClass Value="Form"/></Unit90>
-      <Unit91><Filename Value="src/telas/uFrmCupom.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCupom"/><ResourceBaseClass Value="Form"/></Unit91>
-      <Unit92><Filename Value="src/telas/uFrmCupomCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCupomCad"/><ResourceBaseClass Value="Form"/></Unit92>
-      <Unit93><Filename Value="src/telas/uFrmTabelaPreco.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmTabelaPreco"/><ResourceBaseClass Value="Form"/></Unit93>
-      <Unit94><Filename Value="src/telas/uFrmTabelaPrecoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmTabelaPrecoCad"/><ResourceBaseClass Value="Form"/></Unit94>
-      <Unit95><Filename Value="src/telas/uFrmMotivoDevolucao.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmMotivoDevolucao"/><ResourceBaseClass Value="Form"/></Unit95>
-      <Unit96><Filename Value="src/telas/uFrmMotivoDevolucaoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmMotivoDevolucaoCad"/><ResourceBaseClass Value="Form"/></Unit96>
-      <Unit97><Filename Value="src/telas/uFrmContaPagar.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmContaPagar"/><ResourceBaseClass Value="Form"/></Unit97>
-      <Unit98><Filename Value="src/telas/uFrmContaPagarCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmContaPagarCad"/><ResourceBaseClass Value="Form"/></Unit98>
-      <Unit99><Filename Value="src/telas/uFrmCadastros.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCadastros"/><ResourceBaseClass Value="Form"/></Unit99>
-      <Unit100><Filename Value="src/vendas/uVendaCaixa.pas"/><IsPartOfProject Value="True"/></Unit100>
-      <Unit101><Filename Value="src/telas/uFrmFrenteCaixa.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFrenteCaixa"/><ResourceBaseClass Value="Form"/></Unit101>
-      <Unit102><Filename Value="src/vendas/uConsultaPedido.pas"/><IsPartOfProject Value="True"/></Unit102>
-      <Unit103><Filename Value="src/telas/uFrmPedidos.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPedidos"/><ResourceBaseClass Value="Form"/></Unit103>
-      <Unit104><Filename Value="src/estoque/uCompra.pas"/><IsPartOfProject Value="True"/></Unit104>
-      <Unit105><Filename Value="src/telas/uFrmCompras.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCompras"/><ResourceBaseClass Value="Form"/></Unit105>
-      <Unit106><Filename Value="src/vendas/uDevolucao.pas"/><IsPartOfProject Value="True"/></Unit106>
-      <Unit107><Filename Value="src/telas/uFrmDevolucoes.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmDevolucoes"/><ResourceBaseClass Value="Form"/></Unit107>
-      <Unit108><Filename Value="src/relatorios/uRelMaisVendidos.pas"/><IsPartOfProject Value="True"/></Unit108>
-      <Unit109><Filename Value="src/relatorios/uRelVendasMes.pas"/><IsPartOfProject Value="True"/></Unit109>
-      <Unit110><Filename Value="src/relatorios/uRelVendedor.pas"/><IsPartOfProject Value="True"/></Unit110>
-      <Unit111><Filename Value="src/relatorios/uRelCategoria.pas"/><IsPartOfProject Value="True"/></Unit111>
-      <Unit112><Filename Value="src/relatorios/uRelPagamento.pas"/><IsPartOfProject Value="True"/></Unit112>
-      <Unit113><Filename Value="src/relatorios/uRelMargem.pas"/><IsPartOfProject Value="True"/></Unit113>
-      <Unit114><Filename Value="src/relatorios/uRelSemGiro.pas"/><IsPartOfProject Value="True"/></Unit114>
-      <Unit115><Filename Value="src/relatorios/uRelValorEstoque.pas"/><IsPartOfProject Value="True"/></Unit115>
-      <Unit116><Filename Value="src/relatorios/uRelCompras.pas"/><IsPartOfProject Value="True"/></Unit116>
-      <Unit117><Filename Value="src/relatorios/uRelFluxo.pas"/><IsPartOfProject Value="True"/></Unit117>
-      <Unit118><Filename Value="src/relatorios/uRelInadimplencia.pas"/><IsPartOfProject Value="True"/></Unit118>
-      <Unit119><Filename Value="src/relatorios/uRelDevolucoes.pas"/><IsPartOfProject Value="True"/></Unit119>
-      <Unit120><Filename Value="src/telas/uFrmRelatorios.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmRelatorios"/><ResourceBaseClass Value="Form"/></Unit120>
-      <Unit121><Filename Value="src/relatorios/uPainel.pas"/><IsPartOfProject Value="True"/></Unit121>
-      <Unit122><Filename Value="src/telas/uFrmPrincipal.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPrincipal"/><ResourceBaseClass Value="Form"/></Unit122>
-      <Unit123><Filename Value="src/relatorios/uRelCatalogo.pas"/><IsPartOfProject Value="True"/></Unit123>
-      <Unit124><Filename Value="src/relatorios/uRelDesenho.pas"/><IsPartOfProject Value="True"/></Unit124>
+      <Unit35><Filename Value="src/fiscal/uCFOP.pas"/><IsPartOfProject Value="True"/></Unit35>
+      <Unit36><Filename Value="src/fiscal/uImpostos.pas"/><IsPartOfProject Value="True"/></Unit36>
+      <Unit37><Filename Value="src/fiscal/uNotaFiscal.pas"/><IsPartOfProject Value="True"/></Unit37>
+      <Unit38><Filename Value="src/financeiro/uJuros.pas"/><IsPartOfProject Value="True"/></Unit38>
+      <Unit39><Filename Value="src/financeiro/uContasReceber.pas"/><IsPartOfProject Value="True"/></Unit39>
+      <Unit40><Filename Value="src/financeiro/uContasPagar.pas"/><IsPartOfProject Value="True"/></Unit40>
+      <Unit41><Filename Value="src/financeiro/uCaixa.pas"/><IsPartOfProject Value="True"/></Unit41>
+      <Unit42><Filename Value="src/financeiro/uBoleto.pas"/><IsPartOfProject Value="True"/></Unit42>
+      <Unit43><Filename Value="src/estoque/uEstoque.pas"/><IsPartOfProject Value="True"/></Unit43>
+      <Unit44><Filename Value="src/estoque/uMovimento.pas"/><IsPartOfProject Value="True"/></Unit44>
+      <Unit45><Filename Value="src/estoque/uInventario.pas"/><IsPartOfProject Value="True"/></Unit45>
+      <Unit46><Filename Value="src/estoque/uReposicao.pas"/><IsPartOfProject Value="True"/></Unit46>
+      <Unit47><Filename Value="src/relatorios/uRelVendas.pas"/><IsPartOfProject Value="True"/></Unit47>
+      <Unit48><Filename Value="src/relatorios/uRelClientes.pas"/><IsPartOfProject Value="True"/></Unit48>
+      <Unit49><Filename Value="src/relatorios/uRelEstoque.pas"/><IsPartOfProject Value="True"/></Unit49>
+      <Unit50><Filename Value="src/relatorios/uRelFinanceiro.pas"/><IsPartOfProject Value="True"/></Unit50>
+      <Unit51><Filename Value="src/relatorios/uExportaCSV.pas"/><IsPartOfProject Value="True"/></Unit51>
+      <Unit52><Filename Value="src/telas/uFrmClientes.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmClientes"/><ResourceBaseClass Value="Form"/></Unit52>
+      <Unit53><Filename Value="src/telas/uFrmClientesCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmClientesCad"/><ResourceBaseClass Value="Form"/></Unit53>
+      <Unit54><Filename Value="src/telas/uFrmPedido.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPedido"/><ResourceBaseClass Value="Form"/></Unit54>
+      <Unit55><Filename Value="src/telas/uFrmFinanceiro.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFinanceiro"/><ResourceBaseClass Value="Form"/></Unit55>
+      <Unit56><Filename Value="src/telas/uFrmEstoque.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmEstoque"/><ResourceBaseClass Value="Form"/></Unit56>
+      <Unit57><Filename Value="src/comum/uCombos.pas"/><IsPartOfProject Value="True"/></Unit57>
+      <Unit58><Filename Value="src/telas/uFrmProduto.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmProduto"/><ResourceBaseClass Value="Form"/></Unit58>
+      <Unit59><Filename Value="src/telas/uFrmProdutoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmProdutoCad"/><ResourceBaseClass Value="Form"/></Unit59>
+      <Unit60><Filename Value="src/telas/uFrmFornecedor.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFornecedor"/><ResourceBaseClass Value="Form"/></Unit60>
+      <Unit61><Filename Value="src/telas/uFrmFornecedorCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFornecedorCad"/><ResourceBaseClass Value="Form"/></Unit61>
+      <Unit62><Filename Value="src/telas/uFrmVendedor.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmVendedor"/><ResourceBaseClass Value="Form"/></Unit62>
+      <Unit63><Filename Value="src/telas/uFrmVendedorCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmVendedorCad"/><ResourceBaseClass Value="Form"/></Unit63>
+      <Unit64><Filename Value="src/telas/uFrmTransportadora.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmTransportadora"/><ResourceBaseClass Value="Form"/></Unit64>
+      <Unit65><Filename Value="src/telas/uFrmTransportadoraCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmTransportadoraCad"/><ResourceBaseClass Value="Form"/></Unit65>
+      <Unit66><Filename Value="src/telas/uFrmCategoria.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCategoria"/><ResourceBaseClass Value="Form"/></Unit66>
+      <Unit67><Filename Value="src/telas/uFrmCategoriaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCategoriaCad"/><ResourceBaseClass Value="Form"/></Unit67>
+      <Unit68><Filename Value="src/telas/uFrmMarca.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmMarca"/><ResourceBaseClass Value="Form"/></Unit68>
+      <Unit69><Filename Value="src/telas/uFrmMarcaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmMarcaCad"/><ResourceBaseClass Value="Form"/></Unit69>
+      <Unit70><Filename Value="src/telas/uFrmUnidadeMedida.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmUnidadeMedida"/><ResourceBaseClass Value="Form"/></Unit70>
+      <Unit71><Filename Value="src/telas/uFrmUnidadeMedidaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmUnidadeMedidaCad"/><ResourceBaseClass Value="Form"/></Unit71>
+      <Unit72><Filename Value="src/telas/uFrmFormaPagamento.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFormaPagamento"/><ResourceBaseClass Value="Form"/></Unit72>
+      <Unit73><Filename Value="src/telas/uFrmFormaPagamentoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFormaPagamentoCad"/><ResourceBaseClass Value="Form"/></Unit73>
+      <Unit74><Filename Value="src/telas/uFrmCondicaoPagamento.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCondicaoPagamento"/><ResourceBaseClass Value="Form"/></Unit74>
+      <Unit75><Filename Value="src/telas/uFrmCondicaoPagamentoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCondicaoPagamentoCad"/><ResourceBaseClass Value="Form"/></Unit75>
+      <Unit76><Filename Value="src/telas/uFrmCidade.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCidade"/><ResourceBaseClass Value="Form"/></Unit76>
+      <Unit77><Filename Value="src/telas/uFrmCidadeCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCidadeCad"/><ResourceBaseClass Value="Form"/></Unit77>
+      <Unit78><Filename Value="src/telas/uFrmBanco.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmBanco"/><ResourceBaseClass Value="Form"/></Unit78>
+      <Unit79><Filename Value="src/telas/uFrmBancoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmBancoCad"/><ResourceBaseClass Value="Form"/></Unit79>
+      <Unit80><Filename Value="src/telas/uFrmLoja.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmLoja"/><ResourceBaseClass Value="Form"/></Unit80>
+      <Unit81><Filename Value="src/telas/uFrmLojaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmLojaCad"/><ResourceBaseClass Value="Form"/></Unit81>
+      <Unit82><Filename Value="src/telas/uFrmPontoCaixa.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPontoCaixa"/><ResourceBaseClass Value="Form"/></Unit82>
+      <Unit83><Filename Value="src/telas/uFrmPontoCaixaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPontoCaixaCad"/><ResourceBaseClass Value="Form"/></Unit83>
+      <Unit84><Filename Value="src/telas/uFrmFuncionario.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFuncionario"/><ResourceBaseClass Value="Form"/></Unit84>
+      <Unit85><Filename Value="src/telas/uFrmFuncionarioCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFuncionarioCad"/><ResourceBaseClass Value="Form"/></Unit85>
+      <Unit86><Filename Value="src/telas/uFrmCentroCusto.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCentroCusto"/><ResourceBaseClass Value="Form"/></Unit86>
+      <Unit87><Filename Value="src/telas/uFrmCentroCustoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCentroCustoCad"/><ResourceBaseClass Value="Form"/></Unit87>
+      <Unit88><Filename Value="src/telas/uFrmCampanha.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCampanha"/><ResourceBaseClass Value="Form"/></Unit88>
+      <Unit89><Filename Value="src/telas/uFrmCampanhaCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCampanhaCad"/><ResourceBaseClass Value="Form"/></Unit89>
+      <Unit90><Filename Value="src/telas/uFrmCupom.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCupom"/><ResourceBaseClass Value="Form"/></Unit90>
+      <Unit91><Filename Value="src/telas/uFrmCupomCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCupomCad"/><ResourceBaseClass Value="Form"/></Unit91>
+      <Unit92><Filename Value="src/telas/uFrmTabelaPreco.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmTabelaPreco"/><ResourceBaseClass Value="Form"/></Unit92>
+      <Unit93><Filename Value="src/telas/uFrmTabelaPrecoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmTabelaPrecoCad"/><ResourceBaseClass Value="Form"/></Unit93>
+      <Unit94><Filename Value="src/telas/uFrmMotivoDevolucao.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmMotivoDevolucao"/><ResourceBaseClass Value="Form"/></Unit94>
+      <Unit95><Filename Value="src/telas/uFrmMotivoDevolucaoCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmMotivoDevolucaoCad"/><ResourceBaseClass Value="Form"/></Unit95>
+      <Unit96><Filename Value="src/telas/uFrmContaPagar.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmContaPagar"/><ResourceBaseClass Value="Form"/></Unit96>
+      <Unit97><Filename Value="src/telas/uFrmContaPagarCad.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmContaPagarCad"/><ResourceBaseClass Value="Form"/></Unit97>
+      <Unit98><Filename Value="src/telas/uFrmCadastros.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCadastros"/><ResourceBaseClass Value="Form"/></Unit98>
+      <Unit99><Filename Value="src/vendas/uVendaCaixa.pas"/><IsPartOfProject Value="True"/></Unit99>
+      <Unit100><Filename Value="src/telas/uFrmFrenteCaixa.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFrenteCaixa"/><ResourceBaseClass Value="Form"/></Unit100>
+      <Unit101><Filename Value="src/vendas/uConsultaPedido.pas"/><IsPartOfProject Value="True"/></Unit101>
+      <Unit102><Filename Value="src/telas/uFrmPedidos.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPedidos"/><ResourceBaseClass Value="Form"/></Unit102>
+      <Unit103><Filename Value="src/estoque/uCompra.pas"/><IsPartOfProject Value="True"/></Unit103>
+      <Unit104><Filename Value="src/telas/uFrmCompras.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmCompras"/><ResourceBaseClass Value="Form"/></Unit104>
+      <Unit105><Filename Value="src/vendas/uDevolucao.pas"/><IsPartOfProject Value="True"/></Unit105>
+      <Unit106><Filename Value="src/telas/uFrmDevolucoes.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmDevolucoes"/><ResourceBaseClass Value="Form"/></Unit106>
+      <Unit107><Filename Value="src/relatorios/uRelMaisVendidos.pas"/><IsPartOfProject Value="True"/></Unit107>
+      <Unit108><Filename Value="src/relatorios/uRelVendasMes.pas"/><IsPartOfProject Value="True"/></Unit108>
+      <Unit109><Filename Value="src/relatorios/uRelVendedor.pas"/><IsPartOfProject Value="True"/></Unit109>
+      <Unit110><Filename Value="src/relatorios/uRelCategoria.pas"/><IsPartOfProject Value="True"/></Unit110>
+      <Unit111><Filename Value="src/relatorios/uRelPagamento.pas"/><IsPartOfProject Value="True"/></Unit111>
+      <Unit112><Filename Value="src/relatorios/uRelMargem.pas"/><IsPartOfProject Value="True"/></Unit112>
+      <Unit113><Filename Value="src/relatorios/uRelSemGiro.pas"/><IsPartOfProject Value="True"/></Unit113>
+      <Unit114><Filename Value="src/relatorios/uRelValorEstoque.pas"/><IsPartOfProject Value="True"/></Unit114>
+      <Unit115><Filename Value="src/relatorios/uRelCompras.pas"/><IsPartOfProject Value="True"/></Unit115>
+      <Unit116><Filename Value="src/relatorios/uRelFluxo.pas"/><IsPartOfProject Value="True"/></Unit116>
+      <Unit117><Filename Value="src/relatorios/uRelInadimplencia.pas"/><IsPartOfProject Value="True"/></Unit117>
+      <Unit118><Filename Value="src/relatorios/uRelDevolucoes.pas"/><IsPartOfProject Value="True"/></Unit118>
+      <Unit119><Filename Value="src/telas/uFrmRelatorios.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmRelatorios"/><ResourceBaseClass Value="Form"/></Unit119>
+      <Unit120><Filename Value="src/relatorios/uPainel.pas"/><IsPartOfProject Value="True"/></Unit120>
+      <Unit121><Filename Value="src/telas/uFrmPrincipal.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPrincipal"/><ResourceBaseClass Value="Form"/></Unit121>
+      <Unit122><Filename Value="src/relatorios/uRelCatalogo.pas"/><IsPartOfProject Value="True"/></Unit122>
+      <Unit123><Filename Value="src/relatorios/uRelDesenho.pas"/><IsPartOfProject Value="True"/></Unit123>
+      <Unit124><Filename Value="src/comum/uTexto.pas"/><IsPartOfProject Value="True"/></Unit124>
+      <Unit125><Filename Value="src/vendas/uCalculoPedido.pas"/><IsPartOfProject Value="True"/></Unit125>
+      <Unit126><Filename Value="src/telas/uValidaTela.pas"/><IsPartOfProject Value="True"/></Unit126>
+      <Unit127><Filename Value="src/telas/uCadNomeBase.pas"/><IsPartOfProject Value="True"/></Unit127>
+      <Unit128><Filename Value="src/telas/uGraficoPainel.pas"/><IsPartOfProject Value="True"/></Unit128>
+      <Unit129><Filename Value="src/telas/uVeuModal.pas"/><IsPartOfProject Value="True"/></Unit129>
+      <Unit130><Filename Value="src/telas/uSessao.pas"/><IsPartOfProject Value="True"/></Unit130>
+      <Unit131><Filename Value="src/comum/uBanco_Dados.pas"/><IsPartOfProject Value="True"/></Unit131>
+      <Unit132><Filename Value="src/comum/uBanco_Pedidos.pas"/><IsPartOfProject Value="True"/></Unit132>
+      <Unit133><Filename Value="src/relatorios/uRelLista.pas"/><IsPartOfProject Value="True"/></Unit133>
+      <Unit134><Filename Value="src/relatorios/uRelPintura.pas"/><IsPartOfProject Value="True"/></Unit134>
+      <Unit135><Filename Value="src/relatorios/uRelTabela.pas"/><IsPartOfProject Value="True"/></Unit135>
+      <Unit136><Filename Value="src/relatorios/uRelMontagem.pas"/><IsPartOfProject Value="True"/></Unit136>
+      <Unit137><Filename Value="src/vendas/uCalculoPedidoBanco.pas"/><IsPartOfProject Value="True"/></Unit137>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

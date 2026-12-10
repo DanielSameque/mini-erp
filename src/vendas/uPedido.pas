@@ -9,6 +9,8 @@ uses
 
 function GravarPedido(ClienteId: Integer; const Itens: array of Integer; const Qtds: array of Double;
   Subtotal, Desconto, Imposto, Frete, Total: Double): Integer;
+// REGRA: esquece o pedido em andamento (gPedidoAtual volta a zero), como o botao Limpar fazia.
+procedure LimparPedidoAtual;
 
 implementation
 
@@ -31,6 +33,11 @@ begin
   end;
   GerarTitulo(gPedidoAtual, Total);
   Result := gPedidoAtual;
+end;
+
+procedure LimparPedidoAtual;
+begin
+  gPedidoAtual := 0;
 end;
 
 end.

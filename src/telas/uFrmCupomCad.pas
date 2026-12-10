@@ -65,9 +65,13 @@ end;
 
 procedure TFrmCupomCad.btnSalvarClick(Sender: TObject);
 begin
-  SalvarCupom(FId, edt_nome.Text,
+  if not SalvarCupom(FId, edt_nome.Text,
       edt_desconto.Text,
-      edt_validade.Text);
+      edt_validade.Text) then
+  begin
+    ShowMessage('Informe o nome do cupom.');
+    Exit;
+  end;
   Close;
 end;
 

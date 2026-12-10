@@ -5,20 +5,29 @@ unit uVendaCaixa;
 interface
 
 uses
-  SysUtils;
+  SysUtils, uCalculoPedido;
 
-function DescontoCaixa(const Forma: string; Subtotal: Double): Double;
+const
+  CONSUMIDOR_FINAL = 6;   // cliente usado pelo caixa quando a venda nao identifica o comprador
+
+// REGRA: o caixa cobra o total oficial do pedido (uCalculoPedido) para o cliente da venda.
+function TotaisCaixa(ClienteId: Integer; Subtotal: Double): TTotaisPedido;
+// REGRA: venda no caixa para cliente identificado respeita o limite de credito (como o pedido); consumidor final nao.
+function LimiteImpedeVenda(ClienteId: Integer; Total: Double): Boolean;
 
 implementation
 
-// o caixa tem a sua própria regra de desconto
-function DescontoCaixa(const Forma: string; Subtotal: Double): Double;
+uses
+  uFuncoes, uCalculoPedidoBanco;
+
+function TotaisCaixa(ClienteId: Integer; Subtotal: Double): TTotaisPedido;
 begin
-  Result := 0;
-  if (Forma = 'Pix') or (Forma = 'Dinheiro') then
-    Result := Round(Subtotal * 5) / 100;
-  if Subtotal > 800 then
-    Result := Result + 10;
+  Result := CalcularTotaisCliente(ClienteId, Subtotal);
+end;
+
+function LimiteImpedeVenda(ClienteId: Integer; Total: Double): Boolean;
+begin
+  Result := (ClienteId <> CONSUMIDOR_FINAL) and (LimiteDisponivel(ClienteId) < Total);
 end;
 
 end.

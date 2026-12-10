@@ -67,9 +67,13 @@ end;
 
 procedure TFrmPontoCaixaCad.btnSalvarClick(Sender: TObject);
 begin
-  SalvarPontoCaixa(FId, edt_nome.Text,
+  if not SalvarPontoCaixa(FId, edt_nome.Text,
       IntToStr(IdDoCombo(cbo_loja_id)),
-      cbo_situacao.Text);
+      cbo_situacao.Text) then
+  begin
+    ShowMessage('Informe o nome do ponto de caixa.');
+    Exit;
+  end;
   Close;
 end;
 

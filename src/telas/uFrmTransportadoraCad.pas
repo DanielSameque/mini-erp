@@ -65,9 +65,13 @@ end;
 
 procedure TFrmTransportadoraCad.btnSalvarClick(Sender: TObject);
 begin
-  SalvarTransportadora(FId, edt_nome.Text,
+  if not SalvarTransportadora(FId, edt_nome.Text,
       edt_documento.Text,
-      edt_prazo.Text);
+      edt_prazo.Text) then
+  begin
+    ShowMessage('Informe o nome da transportadora.');
+    Exit;
+  end;
   Close;
 end;
 

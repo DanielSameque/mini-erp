@@ -88,7 +88,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuCaixaClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -122,7 +122,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuPedidosClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -139,7 +139,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuDevolucoesClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -168,7 +168,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuClientesClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -185,7 +185,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuProdutosClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -202,7 +202,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuFornecedoresClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -219,7 +219,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuCadastrosClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -248,7 +248,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuComprasClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -265,7 +265,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuEstoqueClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -282,7 +282,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuFinanceiroClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False
@@ -299,7 +299,7 @@ object FrmPrincipal: TFrmPrincipal
       ParentColor = False
       Alignment = taLeftJustify
       Cursor = crHandPoint
-      OnClick = mnuRelatoriosClick
+      OnClick = mnuItemClick
       Font.Color = $00f0eee8
       Font.Height = -15
       ParentFont = False

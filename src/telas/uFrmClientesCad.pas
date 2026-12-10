@@ -39,14 +39,13 @@ var
 implementation
 
 uses
-  uConexao, uCliente, uGlobais;
+  uConexao, uCliente;
 
 {$R *.lfm}
 
 procedure TFrmClientesCad.FormShow(Sender: TObject);
 var q: TSQLQuery;
 begin
-  gClienteAtual := FId;
   edtNome.Text := ''; edtDoc.Text := ''; edtUF.Text := '';
   edtTipo.Text := 'C'; edtLimite.Text := '1000';
   if FId > 0 then
@@ -64,7 +63,7 @@ end;
 
 procedure TFrmClientesCad.btnSalvarClick(Sender: TObject);
 begin
-  if SalvarCliente(gClienteAtual, edtNome.Text, edtDoc.Text, edtUF.Text, edtTipo.Text, StrToFloatDef(edtLimite.Text, 0)) then
+  if SalvarCliente(FId, edtNome.Text, edtDoc.Text, edtUF.Text, edtTipo.Text, StrToFloatDef(edtLimite.Text, 0)) then
     ShowMessage('Cliente salvo com sucesso!');
   Close;
 end;
